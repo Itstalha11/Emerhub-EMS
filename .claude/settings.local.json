@@ -10,7 +10,11 @@
       "Bash(grep:*)",
       "Bash(npm run lint)",
       "Bash(npm install:*)",
-      "Bash(find:*)"
+      "Bash(find:*)",
+      "Bash(npx next build:*)",
+      "Bash(timeout 10 npm run dev)",
+      "Bash(npx postcss:*)",
+      "Bash(timeout 5 npm run dev)"
     ],
     "deny": []
   }

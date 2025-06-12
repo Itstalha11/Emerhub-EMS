@@ -1,4 +1,5 @@
-import { ProfessionalHeader } from '@/components/professional-header'
+import { ClientSideMenu } from '@/components/client-side-menu'
+import { SidebarProvider, SidebarInset, SidebarTrigger } from '@/components/ui/sidebar'
 
 export default function DashboardLayout({
   children,
@@ -6,13 +7,16 @@ export default function DashboardLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className="flex flex-col bg-background">
-      <ProfessionalHeader />
-      <main className="flex-1 overflow-x-hidden overflow-y-auto bg-background">
-        <div className="container mx-auto px-6 py-8">
+    <SidebarProvider>
+      <ClientSideMenu />
+      <SidebarInset>
+        <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
+          <SidebarTrigger className="-ml-1" />
+        </header>
+        <div className="flex-1 overflow-auto p-6">
           {children}
         </div>
-      </main>
-    </div>
+      </SidebarInset>
+    </SidebarProvider>
   )
 }
