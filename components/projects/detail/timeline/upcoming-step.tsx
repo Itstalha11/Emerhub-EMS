@@ -1,16 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import { ChevronDown, ChevronRight, InfoIcon, Clock, AlertTriangle } from "lucide-react";
+import { Clock, AlertTriangle } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 
 interface UpcomingStepProps {
   id: string;
   title: string;
   description: string;
   estimatedDays: number;
-  instructions?: string;
   stepNumber?: number;
 }
 
@@ -19,10 +16,8 @@ export function UpcomingStep({
   title, 
   description, 
   estimatedDays, 
-  instructions,
   stepNumber
 }: UpcomingStepProps) {
-  const [isInstructionsOpen, setIsInstructionsOpen] = useState(false);
   
   // Determine urgency level based on estimated days
   const isUrgent = estimatedDays <= 3;
@@ -65,31 +60,6 @@ export function UpcomingStep({
           </div>
         </div>
         
-        {instructions && (
-          <div className="mt-3 ml-8">
-            <Button
-              variant="outline"
-              size="sm"
-              className="h-7 px-2 text-xs"
-              onClick={() => setIsInstructionsOpen(!isInstructionsOpen)}
-            >
-              <InfoIcon className="h-3.5 w-3.5 mr-1" />
-              <span>View Instructions</span>
-              {isInstructionsOpen ? (
-                <ChevronDown className="h-3.5 w-3.5 ml-1" />
-              ) : (
-                <ChevronRight className="h-3.5 w-3.5 ml-1" />
-              )}
-            </Button>
-            
-            <div className={cn(
-              "mt-2 text-sm text-muted-foreground bg-muted p-3 rounded-md border border-border",
-              isInstructionsOpen ? "block" : "hidden"
-            )}>
-              {instructions}
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );

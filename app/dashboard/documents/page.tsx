@@ -233,7 +233,7 @@ export default function DocumentsPage() {
   return (
     <div className="space-y-8">
       <PageHeader
-        title="Documents"
+        title={`Documents (${mockDocuments.length})`}
         description="Manage all your entity documents in one place"
       />
 

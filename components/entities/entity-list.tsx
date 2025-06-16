@@ -5,21 +5,25 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
   Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
   CardContent
 } from '@/components/ui/card';
 import { 
-  FileText,
   Building2,
   Plus,
   User,
   Users,
   ArrowRight,
-  Hash,
-  MapPin
+  MapPin,
+  MoreVertical
 } from 'lucide-react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { getCountryFlag, formatDate, getStatusBadgeVariant, getStatusBadgeClass } from '@/lib/utils';
 
 // Unified entity data interface
@@ -88,125 +92,110 @@ export default function EntityList({
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-2xl font-bold">{title}</h2>
-          <p className="text-muted-foreground">
-            {description || `${entities.length} entit${entities.length !== 1 ? 'ies' : 'y'} total`}
-          </p>
-        </div>
-        <Badge variant="secondary" className="font-mono">
-          Showing: {entities.length}
-        </Badge>
-      </div>
-      <div className="space-y-4">
-        {entities.length === 0 ? (
-          <div className="flex flex-col items-center justify-center gap-4 py-12">
-            <Building2 className="h-12 w-12 text-muted-foreground" />
-            <div className="text-center">
-              <p className="text-muted-foreground mb-2">No entities found</p>
-              <Link href="/dashboard/entities/create">
-                <Button variant="outline" size="sm">
-                  <Plus className="mr-2 h-4 w-4" /> Add New Entity
-                </Button>
-              </Link>
-            </div>
+    <div className="space-y-4">
+      {entities.length === 0 ? (
+        <div className="flex flex-col items-center justify-center gap-4 py-12">
+          <Building2 className="h-12 w-12 text-muted-foreground" />
+          <div className="text-center">
+            <p className="text-muted-foreground mb-2">No entities found</p>
+            <Link href="/dashboard/entities/create">
+              <Button variant="outline" size="sm">
+                <Plus className="mr-2 h-4 w-4" /> Add New Entity
+              </Button>
+            </Link>
           </div>
-        ) : (
-          <div className="grid gap-4 md:grid-cols-2">
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-3">
             {entities.map((entity) => {
               const userCount = getUserCount(entity.id);
               const statusColors = getStatusColors(entity.status);
               
               return (
-                <Card key={entity.id} className="group relative overflow-hidden transition-all hover:shadow-lg">
-                  <div className="p-6">
-                    {/* Header Section */}
-                    <div className="flex items-start gap-4 mb-4">
-                      <div className={`h-10 w-10 rounded-lg ${statusColors.bg} flex items-center justify-center flex-shrink-0`}>
-                        <Building2 className={`h-5 w-5 ${statusColors.icon}`} />
-                      </div>
+                <Card key={entity.id} className="hover:shadow-md transition-all duration-200">
+                  <CardContent className="p-4">
+                    <div className="flex items-center justify-between gap-4">
+                      {/* Left Section - Main Info */}
                       <div className="flex-1 min-w-0">
-                        <div className="flex items-start justify-between gap-2">
-                          <h3 className="font-semibold text-base truncate pr-2">
-                            {entity.name}
-                          </h3>
-                          {renderStatusBadge(entity.status)}
+                        <div className="mb-2">
+                          <div className="flex items-center gap-3 mb-1">
+                            <h3 className="font-semibold text-lg leading-tight truncate">{entity.name}</h3>
+                            <div className="flex items-center gap-2 flex-shrink-0">
+                              {renderStatusBadge(entity.status)}
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <span className="flex items-center gap-1 text-sm text-muted-foreground">
+                              <span className="text-base">{getCountryFlag(entity.countryCode)}</span>
+                              {entity.country}
+                            </span>
+                            {entity.office && showColumns.includes('office') && (
+                              <>
+                                <span className="text-muted-foreground">•</span>
+                                <span className="text-sm text-muted-foreground">{entity.office}</span>
+                              </>
+                            )}
+                          </div>
                         </div>
-                        <p className="text-sm text-muted-foreground mt-1">
+                        
+                        <p className="text-sm text-muted-foreground mb-2 truncate">
                           {entity.type}
                         </p>
-                      </div>
-                    </div>
-
-                    {/* Location Section */}
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4">
-                      <MapPin className="h-3.5 w-3.5" />
-                      <span>{getCountryFlag(entity.countryCode)} {entity.country}</span>
-                      {entity.office && showColumns.includes('office') && (
-                        <span>• {entity.office}</span>
-                      )}
-                    </div>
-
-                    {/* Details Grid */}
-                    <div className="space-y-3 mb-4">
-                      {/* Registration Info */}
-                      {(entity.registrationNumber || entity.taxId) && (
-                        <div className="grid grid-cols-2 gap-3 p-3 bg-muted/30 rounded-lg">
+                        
+                        <div className="flex items-center gap-4 text-sm">
                           {entity.registrationNumber && (
-                            <div>
-                              <p className="text-xs text-muted-foreground mb-0.5">Registration</p>
-                              <p className="text-sm font-medium">{entity.registrationNumber}</p>
+                            <div className="flex items-center gap-1">
+                              <span className="text-muted-foreground">Reg:</span>
+                              <span className="font-medium">{entity.registrationNumber}</span>
                             </div>
                           )}
-                          {entity.taxId && (
-                            <div>
-                              <p className="text-xs text-muted-foreground mb-0.5">Tax ID</p>
-                              <p className="text-sm font-medium">{entity.taxId}</p>
+                          {entity.clientOwner && showColumns.includes('clientOwner') && (
+                            <div className="flex items-center gap-1">
+                              <div className="w-4 h-4 bg-primary/10 rounded-full flex items-center justify-center">
+                                <span className="text-xs font-semibold text-primary">
+                                  {entity.clientOwner.name.split(' ').map(n => n[0]).join('')}
+                                </span>
+                              </div>
+                              <span className="text-muted-foreground">{entity.clientOwner.name}</span>
                             </div>
                           )}
                         </div>
-                      )}
-
-                      {/* Client Owner */}
-                      {entity.clientOwner && showColumns.includes('clientOwner') && (
-                        <div className="flex items-center gap-3 p-3 bg-muted/30 rounded-lg">
-                          <div className="h-8 w-8 rounded-full bg-background flex items-center justify-center">
-                            <User className="h-4 w-4 text-muted-foreground" />
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <p className="text-sm font-medium truncate">{entity.clientOwner.name}</p>
-                            <p className="text-xs text-muted-foreground truncate">{entity.clientOwner.email}</p>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Footer Section */}
-                    <div className="flex items-center justify-between pt-3 border-t">
-                      <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <Users className="h-4 w-4" />
-                        <span>{userCount} {userCount === 1 ? 'User' : 'Users'}</span>
                       </div>
-                      <Link href={`/dashboard/entities/${entity.id}`}>
-                        <Button 
-                          size="sm" 
-                          variant="ghost" 
-                          className="h-8 group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
-                        >
-                          View Details
-                          <ArrowRight className="h-3.5 w-3.5 ml-1" />
-                        </Button>
-                      </Link>
+
+                      {/* Right Section - Users and Actions */}
+                      <div className="flex items-center gap-4 flex-shrink-0">
+                        <div className="text-right">
+                          <div className="flex items-center gap-1 text-sm text-muted-foreground">
+                            <Users className="h-4 w-4" />
+                            <span>{userCount} {userCount === 1 ? 'User' : 'Users'}</span>
+                          </div>
+                        </div>
+                        
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="icon" className="h-8 w-8">
+                              <MoreVertical className="h-4 w-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end">
+                            <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem asChild>
+                              <Link href={`/dashboard/entities/${entity.id}`}>
+                                <Building2 className="h-4 w-4 mr-2" />
+                                View Details
+                              </Link>
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </div>
                     </div>
-                  </div>
+                  </CardContent>
                 </Card>
               );
             })}
           </div>
         )}
-      </div>
     </div>
   );
 }

@@ -72,7 +72,7 @@ export default function EntitiesPage() {
   const [typeFilter, setTypeFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all');
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 10;
+  const itemsPerPage = 8;
 
   // Filter entities based on search and filters
   const filteredEntities = mockEntities.filter((entity) => {
@@ -114,7 +114,7 @@ export default function EntitiesPage() {
   return (
     <div className="space-y-8">
       <PageHeader
-        title="Entities"
+        title={`Entities (${mockEntities.length})`}
         description="Manage legal entities and their compliance requirements"
       />
 
@@ -137,7 +137,7 @@ export default function EntitiesPage() {
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <div className="flex flex-col items-center gap-4">
+        <div className="flex flex-col items-center gap-4 mt-6">
           <p className="text-sm text-muted-foreground">
             Showing {startIndex + 1} to {Math.min(endIndex, totalItems)} of {totalItems} entities
           </p>

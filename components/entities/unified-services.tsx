@@ -285,7 +285,7 @@ export function UnifiedServices({ services = MOCK_SERVICES, entityId }: UnifiedS
 
       {/* Services Grid */}
       {filteredServices.length > 0 ? (
-        <div className="grid gap-4">
+        <div className="grid grid-cols-1 gap-3">
           {filteredServices.map((service) => {
             const daysUntilDue = getDaysUntilDue(service.nextDueDate);
             

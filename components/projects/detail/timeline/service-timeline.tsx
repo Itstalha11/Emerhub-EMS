@@ -304,7 +304,6 @@ export function ServiceTimeline({ service }: ServiceTimelineProps) {
                   title={step.title}
                   description={step.description}
                   estimatedDays={step.estimatedDays}
-                  instructions={step.instructions}
                   stepNumber={completedSteps.length + 2 + index}
                 />
               </div>
