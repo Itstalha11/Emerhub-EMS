@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
@@ -10,14 +11,15 @@ import {
   Home,
   ListTodo,
   Briefcase,
-  BookOpen,
-  ShieldCheck,
   User,
   Settings,
   ChevronDown,
   Moon,
   Sun,
-  Monitor
+  Monitor,
+  Globe,
+  Check,
+  ChevronsUpDown
 } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import {
@@ -87,22 +89,21 @@ const activitiesItems = [
   },
 ];
 
-const servicesItems = [
+const catalogItems = [
   {
     title: "Service Catalog",
-    url: "/service-catalog",
-    icon: BookOpen,
+    url: "/dashboard/service-catalog",
+    icon: Globe,
   },
 ];
 
-const analyticsItems = [];
 
 export function ClientSideMenu() {
   const pathname = usePathname();
   const { setTheme, theme } = useTheme();
 
   return (
-    <Sidebar collapsible="icon">
+    <Sidebar collapsible="icon" className="[&_[data-sidebar=sidebar]]:bg-[#F9FAFB]">
       <SidebarHeader className="p-6">
         <Link 
           href="/dashboard" 
@@ -164,9 +165,9 @@ export function ClientSideMenu() {
         </div>
 
         <div className="px-3 py-2">
-          <h2 className="mb-2 px-4 text-sm font-semibold tracking-tight">Services</h2>
+          <h2 className="mb-2 px-4 text-sm font-semibold tracking-tight">Catalog</h2>
           <div className="space-y-1">
-            {servicesItems.map((item) => (
+            {catalogItems.map((item) => (
               <Link
                 key={item.title}
                 href={item.url}
@@ -182,6 +183,7 @@ export function ClientSideMenu() {
             ))}
           </div>
         </div>
+
 
       </SidebarContent>
 

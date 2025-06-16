@@ -17,7 +17,8 @@
       "Bash(timeout 5 npm run dev)",
       "Bash(mv:*)",
       "Bash(ls:*)",
-      "Bash(sed:*)"
+      "Bash(sed:*)",
+      "Bash(npm run dev:*)"
     ],
     "deny": []
   }

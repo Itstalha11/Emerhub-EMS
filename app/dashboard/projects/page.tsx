@@ -202,7 +202,6 @@ export default function ServicesPage() {
                         <div className="flex items-center gap-3 mb-1">
                           <h3 className="font-semibold text-lg leading-tight truncate">{service.name}</h3>
                           <div className="flex items-center gap-2 flex-shrink-0">
-                            {getFrequencyBadge(service.isRecurring, service.recurringFrequency)}
                             {getStatusBadge(service.status)}
                           </div>
                         </div>
@@ -224,15 +223,6 @@ export default function ServicesPage() {
                         <div className="flex items-center gap-1">
                           <CalendarIconLucide className="h-3.5 w-3.5 text-muted-foreground" />
                           <span>{service.isRecurring ? "Next:" : "Due:"} {formatDate(service.endDate)}</span>
-                          {!service.isRecurring && daysUntilDue !== null && (
-                            <span className={`text-xs font-medium px-1.5 py-0.5 rounded ${
-                              daysUntilDue < 0 ? "bg-red-100 text-red-700" : 
-                              daysUntilDue <= 7 ? "bg-orange-100 text-orange-700" : 
-                              "bg-green-100 text-green-700"
-                            }`}>
-                              {daysUntilDue < 0 ? `${Math.abs(daysUntilDue)}d overdue` : `${daysUntilDue}d`}
-                            </span>
-                          )}
                         </div>
                         <div className="flex items-center gap-1">
                           <div className="w-4 h-4 bg-primary/10 rounded-full flex items-center justify-center">
@@ -250,6 +240,9 @@ export default function ServicesPage() {
                       {/* Progress or Status Info */}
                       {!service.isRecurring ? (
                         <div className="flex flex-col items-end gap-1 min-w-[200px]">
+                          <div className="flex items-center justify-end mb-1">
+                            {getFrequencyBadge(service.isRecurring, service.recurringFrequency)}
+                          </div>
                           <div className="flex items-center gap-3 w-full">
                             <Progress value={service.progress} className="flex-1 h-2" />
                             <span className="text-sm font-medium text-primary min-w-[35px] text-right">{service.progress}%</span>
@@ -260,8 +253,8 @@ export default function ServicesPage() {
                         </div>
                       ) : (
                         <div className="text-right min-w-[120px]">
-                          <div className="text-sm font-medium text-foreground">
-                            {service.recurringFrequency}
+                          <div className="flex items-center justify-end mb-1">
+                            {getFrequencyBadge(service.isRecurring, service.recurringFrequency)}
                           </div>
                           <div className="text-xs text-muted-foreground">
                             Recurring Service

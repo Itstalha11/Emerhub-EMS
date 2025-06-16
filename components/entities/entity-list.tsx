@@ -112,9 +112,10 @@ export default function EntityList({
               const statusColors = getStatusColors(entity.status);
               
               return (
-                <Card key={entity.id} className="hover:shadow-md transition-all duration-200">
-                  <CardContent className="p-4">
-                    <div className="flex items-center justify-between gap-4">
+                <Link href={`/dashboard/entities/${entity.id}`} key={entity.id}>
+                  <Card className="hover:shadow-md transition-all duration-200 cursor-pointer">
+                    <CardContent className="p-4">
+                      <div className="flex items-center justify-between gap-4">
                       {/* Left Section - Main Info */}
                       <div className="flex-1 min-w-0">
                         <div className="mb-2">
@@ -173,7 +174,12 @@ export default function EntityList({
                         
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="icon" className="h-8 w-8">
+                            <Button 
+                              variant="ghost" 
+                              size="icon" 
+                              className="h-8 w-8"
+                              onClick={(e) => e.preventDefault()}
+                            >
                               <MoreVertical className="h-4 w-4" />
                             </Button>
                           </DropdownMenuTrigger>
@@ -192,6 +198,7 @@ export default function EntityList({
                     </div>
                   </CardContent>
                 </Card>
+                </Link>
               );
             })}
           </div>

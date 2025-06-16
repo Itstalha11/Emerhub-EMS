@@ -211,16 +211,9 @@ export default function TasksPage() {
                       <div className="flex items-center gap-4 text-sm">
                         <div className="flex items-center gap-1">
                           <Calendar className="h-3.5 w-3.5 text-muted-foreground" />
-                          <span className={isOverdue ? "text-red-600 font-medium" : ""}>
+                          <span>
                             Due: {formatDate(task.dueDate)}
                           </span>
-                          {(isOverdue || isDueSoon) && (
-                            <span className={`text-xs font-medium px-1.5 py-0.5 rounded ${
-                              isOverdue ? "bg-red-100 text-red-700" : "bg-orange-100 text-orange-700"
-                            }`}>
-                              {isOverdue ? `${Math.abs(daysUntilDue)}d overdue` : `${daysUntilDue}d left`}
-                            </span>
-                          )}
                         </div>
                         <div className="flex items-center gap-1">
                           <div className="w-4 h-4 bg-primary/10 rounded-full flex items-center justify-center">
