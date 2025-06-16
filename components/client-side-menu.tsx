@@ -4,20 +4,14 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
 import { 
-  BarChart3,
   Building2,
   FileText,
   FolderArchive,
-  Globe,
   Home,
   ListTodo,
   Briefcase,
+  BookOpen,
   ShieldCheck,
-  Truck,
-  Stamp,
-  Award,
-  StampIcon as Passport,
-  PlusCircle,
   User,
   Settings,
   ChevronDown,
@@ -70,19 +64,14 @@ const menuItems = [
   },
   {
     title: "Documents",
-    url: "/documents",
+    url: "/dashboard/documents",
     icon: FileText,
-  },
-  {
-    title: "eSign",
-    url: "/esign",
-    icon: ShieldCheck,
   },
 ];
 
 const activitiesItems = [
   {
-    title: "Projects",
+    title: "Services",
     url: "/dashboard/projects",
     icon: Briefcase,
   },
@@ -100,44 +89,13 @@ const activitiesItems = [
 
 const servicesItems = [
   {
-    title: "Licenses",
-    url: "/licenses",
-    icon: Award,
-  },
-  {
-    title: "Visas & Work Permits",
-    url: "/visas-permits",
-    icon: Passport,
-  },
-  {
-    title: "Trademarks",
-    url: "/trademarks",
-    icon: Stamp,
-  },
-  {
-    title: "Product Certifications",
-    url: "/product-certifications",
-    icon: ShieldCheck,
-  },
-  {
-    title: "Shipments",
-    url: "/shipments",
-    icon: Truck,
+    title: "Service Catalog",
+    url: "/service-catalog",
+    icon: BookOpen,
   },
 ];
 
-const analyticsItems = [
-  {
-    title: "Analytics",
-    url: "/analytics",
-    icon: BarChart3,
-  },
-  {
-    title: "Countries",
-    url: "/countries",
-    icon: Globe,
-  },
-];
+const analyticsItems = [];
 
 export function ClientSideMenu() {
   const pathname = usePathname();
@@ -225,25 +183,6 @@ export function ClientSideMenu() {
           </div>
         </div>
 
-        <div className="px-3 py-2">
-          <h2 className="mb-2 px-4 text-sm font-semibold tracking-tight">Analytics</h2>
-          <div className="space-y-1">
-            {analyticsItems.map((item) => (
-              <Link
-                key={item.title}
-                href={item.url}
-                className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-all hover:text-primary ${
-                  pathname.startsWith(item.url) 
-                    ? "bg-muted font-medium text-primary" 
-                    : "text-muted-foreground"
-                }`}
-              >
-                <item.icon className="h-4 w-4" />
-                <span className="group-data-[collapsible=icon]:hidden">{item.title}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
       </SidebarContent>
 
       <SidebarFooter className="border-t p-2">

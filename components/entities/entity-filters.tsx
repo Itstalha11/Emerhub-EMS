@@ -28,7 +28,7 @@ const entityTypes = [
   'Foundation'
 ];
 
-const statusOptions = ['registered', 'in-process', 'archived'];
+const statusOptions = ['registered', 'in-process'];
 
 interface EntityFiltersProps {
   searchTerm: string;
@@ -82,7 +82,6 @@ export default function EntityFilters({
               <SelectItem value="all">All Statuses</SelectItem>
               <SelectItem value="registered">Registered</SelectItem>
               <SelectItem value="in-process">In-Process</SelectItem>
-              <SelectItem value="archived">Archived</SelectItem>
             </SelectContent>
           </Select>
 

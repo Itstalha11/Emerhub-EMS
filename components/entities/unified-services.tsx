@@ -251,17 +251,11 @@ export function UnifiedServices({ services = MOCK_SERVICES, entityId }: UnifiedS
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-2xl font-bold">One-Time & Recurring Services</h2>
-          <p className="text-muted-foreground mt-1">
-            All services and compliance tasks for this entity
-          </p>
-        </div>
-        <Button>
-          <Plus className="h-4 w-4 mr-2" />
-          Add Service
-        </Button>
+      <div>
+        <h2 className="text-2xl font-bold">One-Time & Recurring Services</h2>
+        <p className="text-muted-foreground mt-1">
+          All services and compliance tasks for this entity
+        </p>
       </div>
 
       {/* Filter Tabs */}

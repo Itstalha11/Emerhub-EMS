@@ -58,7 +58,7 @@ export function ProjectTabs({ project }: ProjectTabsProps) {
       {/* Recurring Settings Tab */}
       {project.isRecurring && (
         <TabsContent value="recurring-settings">
-          <RecurringSettingsTab project={project} />
+          <RecurringSettingsTab service={project} />
         </TabsContent>
       )}
     </Tabs>

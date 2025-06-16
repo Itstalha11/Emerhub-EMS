@@ -8,7 +8,7 @@ export function BackNavigation() {
       <Link href="/dashboard/projects">
         <Button variant="ghost" size="sm" className="h-auto p-0 font-normal">
           <ArrowLeft className="mr-2 h-4 w-4" />
-          Back to projects
+          Back to services
         </Button>
       </Link>
     </div>

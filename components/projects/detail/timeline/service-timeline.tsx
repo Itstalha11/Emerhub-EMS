@@ -12,11 +12,11 @@ import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 
-interface ProjectTimelineProps {
-  project: any;
+interface ServiceTimelineProps {
+  service: any;
 }
 
-export function ProjectTimeline({ project }: ProjectTimelineProps) {
+export function ServiceTimeline({ service }: ServiceTimelineProps) {
   const [isUpcomingExpanded, setIsUpcomingExpanded] = useState(true);
   const [activeStepId, setActiveStepId] = useState("step-3"); // ID of current step
 
@@ -25,8 +25,8 @@ export function ProjectTimeline({ project }: ProjectTimelineProps) {
     {
       id: "step-1",
       title: "Initial Consultation",
-      date: new Date(project.startDate),
-      completedBy: project.assignedTo,
+      date: new Date(service.startDate),
+      completedBy: service.assignedTo,
       completed: true,
       tasks: [
         {
@@ -52,7 +52,7 @@ export function ProjectTimeline({ project }: ProjectTimelineProps) {
     {
       id: "step-2",
       title: "Document Collection",
-      date: new Date(new Date(project.startDate).getTime() + 7 * 24 * 60 * 60 * 1000), // 7 days after start
+      date: new Date(new Date(service.startDate).getTime() + 7 * 24 * 60 * 60 * 1000), // 7 days after start
       completedBy: "Robert Chen",
       completed: true,
       tasks: [
@@ -188,7 +188,7 @@ export function ProjectTimeline({ project }: ProjectTimelineProps) {
             <h2 className="text-xl font-semibold">Project Timeline</h2>
             <div className="flex items-center gap-2 text-sm">
               <Clock className="h-4 w-4 text-muted-foreground" />
-              <span className="text-foreground">Est. completion: {format(project.endDate, "MMM d, yyyy")}</span>
+              <span className="text-foreground">Est. completion: {format(service.endDate, "MMM d, yyyy")}</span>
             </div>
           </div>
           

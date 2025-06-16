@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { Clock, CheckCircle2, UserPlus, AlertCircle, ArrowRight } from "lucide-react";
+import { Clock, CheckCircle2, ArrowRight } from "lucide-react";
 import { TaskItem } from "./task-item";
 import { Progress } from "@/components/ui/progress";
 
@@ -135,23 +135,10 @@ export function TimelineCurrentStep({ step }: TimelineCurrentStepProps) {
             </div>
           </div>
           
-          {/* Instructions */}
-          <div className="bg-amber-50 p-4 rounded-md border border-amber-100">
-            <div className="flex items-center gap-2 mb-2 text-amber-800">
-              <AlertCircle className="h-4 w-4" />
-              <span className="font-medium">Instructions</span>
-            </div>
-            <p className="text-amber-700 text-sm">{step.instructions}</p>
-          </div>
-          
           {/* Tasks */}
           <div className="space-y-3">
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
               <h4 className="text-sm font-medium text-foreground">Tasks</h4>
-              <Button variant="outline" size="sm" className="h-8 text-xs w-full sm:w-auto">
-                <UserPlus className="mr-1 h-3.5 w-3.5" />
-                Assign All Tasks
-              </Button>
             </div>
             <div className="space-y-3 w-full">
               {tasksWithSubmissions.map(task => (
@@ -169,17 +156,6 @@ export function TimelineCurrentStep({ step }: TimelineCurrentStepProps) {
             </div>
           </div>
           
-          {/* Action buttons */}
-          <div className="flex flex-col sm:flex-row gap-3 pt-2">
-            <Button className="flex-1 flex items-center justify-center bg-primary hover:bg-primary/90">
-              <CheckCircle2 className="mr-2 h-4 w-4" />
-              Complete Step
-            </Button>
-            <Button variant="outline" className="flex-1 flex items-center justify-center">
-              <ArrowRight className="mr-2 h-4 w-4" />
-              Skip to Next Step
-            </Button>
-          </div>
         </div>
       </CardContent>
     </Card>

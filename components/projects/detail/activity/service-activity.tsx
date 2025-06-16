@@ -5,20 +5,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { format, formatDistanceToNow } from "date-fns";
 
 // Type definitions
-interface ProjectActivity {
-  id: number;
-  action: string;
-  timestamp: Date;
-  user: string;
-}
-
-interface Project {
-  activities: ProjectActivity[];
-}
-
-interface ProjectActivityProps {
-  project: Project;
-}
 
 interface ServiceActivity {
   id: string;
@@ -57,7 +43,11 @@ const serviceActivities: ServiceActivity[] = [
   }
 ];
 
-export function ProjectActivity({ project }: ProjectActivityProps) {
+interface ServiceActivityProps {
+  service: any;
+}
+
+export function ServiceActivity({ service }: ServiceActivityProps) {
   // Helper function to format relative time
   const formatRelativeTime = (date: Date): string => {
     if (isToday(date)) {
@@ -107,11 +97,11 @@ export function ProjectActivity({ project }: ProjectActivityProps) {
     }
   }
 
-  // Combine project activities with service activities for a more complete view
+  // Combine service activities with any existing activities
   const allActivities = [
     ...serviceActivities,
-    ...project.activities.map((activity: ProjectActivity) => ({
-      id: `proj-${activity.id}`,
+    ...(service.activities || []).map((activity: any) => ({
+      id: `srv-${activity.id}`,
       type: getActivityType(activity.action),
       title: getActivityTitle(activity.action),
       description: activity.action,

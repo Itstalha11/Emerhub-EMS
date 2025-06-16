@@ -1,34 +1,34 @@
 import { BackNavigation } from "@/components/projects/detail/back-navigation";
-import { ProjectDetailLayout } from "@/components/projects/detail/project-detail-layout";
-import { ProjectDetailHeader } from "@/components/projects/detail/project-detail-header";
-import { ProjectDetailTabs } from "@/components/projects/detail/project-detail-tabs";
-import { ProjectNotFound } from "@/components/projects/detail/project-not-found";
-import { MOCK_PROJECTS } from "@/components/projects/mock-data";
+import { ServiceDetailLayout } from "@/components/projects/detail/service-detail-layout";
+import { ServiceDetailHeader } from "@/components/projects/detail/service-detail-header";
+import { ServiceDetailTabs } from "@/components/projects/detail/service-detail-tabs";
+import { ServiceNotFound } from "@/components/projects/detail/service-not-found";
+import { MOCK_SERVICES } from "@/components/projects/mock-data";
 
 // Add the generateStaticParams function to resolve the export error
 export async function generateStaticParams() {
-  return MOCK_PROJECTS.map((project) => ({
-    id: project.id,
+  return MOCK_SERVICES.map((service) => ({
+    id: service.id,
   }));
 }
 
-export default function ProjectDetailPage({ params }: { params: { id: string } }) {
-  const projectId = params.id;
+export default function ServiceDetailPage({ params }: { params: { id: string } }) {
+  const serviceId = params.id;
   
-  // Find the project by ID
-  const project = MOCK_PROJECTS.find(p => p.id === projectId);
+  // Find the service by ID
+  const service = MOCK_SERVICES.find(s => s.id === serviceId);
   
-  if (!project) {
-    return <ProjectNotFound />;
+  if (!service) {
+    return <ServiceNotFound />;
   }
   
   return (
     <div className="container mx-auto p-4 space-y-8">
       <BackNavigation />
-      <ProjectDetailHeader project={project} />
-      <ProjectDetailLayout project={project}>
-        <ProjectDetailTabs project={project} />
-      </ProjectDetailLayout>
+      <ServiceDetailHeader service={service} />
+      <ServiceDetailLayout service={service}>
+        <ServiceDetailTabs service={service} />
+      </ServiceDetailLayout>
     </div>
   );
 }

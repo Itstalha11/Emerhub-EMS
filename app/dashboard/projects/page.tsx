@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { ProjectFilters } from "@/components/projects/project-filters";
-import { ProjectTable } from "@/components/projects/project-table";
+import { ServiceFilters } from "@/components/projects/service-filters";
+import { ServiceTable } from "@/components/projects/service-table";
 import { PageHeader } from "@/components/ui/page-header";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,11 +15,11 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination";
 import { Plus } from "lucide-react";
-import { MOCK_PROJECTS } from "@/components/projects/mock-data";
-import { Project } from "@/lib/types";
+import { MOCK_SERVICES } from "@/components/projects/mock-data";
+import { Service } from "@/lib/types";
 import Link from "next/link";
 
-export default function ProjectsPage() {
+export default function ServicesPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [marketFilter, setMarketFilter] = useState("all");
@@ -27,36 +27,36 @@ export default function ProjectsPage() {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
 
-  // Filter projects based on search and filters
-  const filteredProjects = MOCK_PROJECTS.filter((project) => {
+  // Filter services based on search and filters
+  const filteredServices = MOCK_SERVICES.filter((service) => {
     // Search filter
-    const matchesSearch = project.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      project.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      project.entity.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesSearch = service.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      service.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      service.entity.toLowerCase().includes(searchQuery.toLowerCase());
 
     // Status filter
-    const matchesStatus = statusFilter === "all" || project.status === statusFilter;
+    const matchesStatus = statusFilter === "all" || service.status === statusFilter;
 
     // Market filter
-    const matchesMarket = marketFilter === "all" || project.market === marketFilter;
+    const matchesMarket = marketFilter === "all" || service.market === marketFilter;
 
     // Type filter (recurring or one-time)
     const matchesType = typeFilter === "all" || 
-      (typeFilter === "recurring" && project.isRecurring) || 
-      (typeFilter === "one-time" && !project.isRecurring);
+      (typeFilter === "recurring" && service.isRecurring) || 
+      (typeFilter === "one-time" && !service.isRecurring);
 
     return matchesSearch && matchesStatus && matchesMarket && matchesType;
   });
   
   // Get unique markets for filter dropdown
-  const markets = Array.from(new Set(MOCK_PROJECTS.map(project => project.market)));
+  const markets = Array.from(new Set(MOCK_SERVICES.map(service => service.market)));
 
   // Pagination calculations
-  const totalItems = filteredProjects.length;
+  const totalItems = filteredServices.length;
   const totalPages = Math.ceil(totalItems / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
-  const paginatedProjects = filteredProjects.slice(startIndex, endIndex);
+  const paginatedServices = filteredServices.slice(startIndex, endIndex);
 
   // Reset to first page when filters change
   useEffect(() => {
@@ -66,19 +66,19 @@ export default function ProjectsPage() {
   return (
     <div className="space-y-8">
       <PageHeader
-        title="Projects"
-        description="Manage your projects and track their progress"
+        title="Services"
+        description="Manage your services and track their progress"
         action={
           <Link href="/dashboard/projects/new">
             <Button>
               <Plus className="mr-2 h-4 w-4" />
-              Create Project
+              Create Service
             </Button>
           </Link>
         }
       />
 
-      <ProjectFilters 
+      <ServiceFilters 
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
         statusFilter={statusFilter}
@@ -90,13 +90,13 @@ export default function ProjectsPage() {
         markets={markets}
       />
 
-      <ProjectTable projects={paginatedProjects} />
+      <ServiceTable services={paginatedServices} />
 
       {/* Pagination */}
       {totalPages > 1 && (
         <div className="flex flex-col items-center gap-4">
           <p className="text-sm text-muted-foreground">
-            Showing {startIndex + 1} to {Math.min(endIndex, totalItems)} of {totalItems} projects
+            Showing {startIndex + 1} to {Math.min(endIndex, totalItems)} of {totalItems} services
           </p>
           <Pagination>
             <PaginationContent>

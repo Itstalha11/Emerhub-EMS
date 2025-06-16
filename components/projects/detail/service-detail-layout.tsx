@@ -1,11 +1,11 @@
-import { ProjectSidebar } from "./project-sidebar";
+import { ServiceSidebar } from "./service-sidebar";
 
-interface ProjectDetailLayoutProps {
-  project: any;
+interface ServiceDetailLayoutProps {
+  service: any;
   children: React.ReactNode;
 }
 
-export function ProjectDetailLayout({ project, children }: ProjectDetailLayoutProps) {
+export function ServiceDetailLayout({ service, children }: ServiceDetailLayoutProps) {
   return (
     <div className="grid grid-cols-1 xl:grid-cols-4 gap-8 w-full">
       {/* Main content */}
@@ -16,7 +16,7 @@ export function ProjectDetailLayout({ project, children }: ProjectDetailLayoutPr
       {/* Sidebar */}
       <div className="xl:col-span-1 w-full order-1 xl:order-2">
         <div className="xl:sticky xl:top-6">
-          <ProjectSidebar project={project} />
+          <ServiceSidebar service={service} />
         </div>
       </div>
     </div>

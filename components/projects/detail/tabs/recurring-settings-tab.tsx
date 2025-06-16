@@ -1,12 +1,9 @@
 "use client";
 
-import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Switch } from "@/components/ui/switch";
-import { Label } from "@/components/ui/label";
-import { Calendar, Clock, RefreshCw, History, Plus, AlertCircle, CheckCircle2, CalendarDays, TrendingUp, XCircle, ChevronDown, FileText } from "lucide-react";
+import { Calendar, Clock, RefreshCw, History, AlertCircle, CheckCircle2, CalendarDays, TrendingUp, FileText } from "lucide-react";
 import { format } from "date-fns";
 import {
   Table,
@@ -16,49 +13,37 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Calendar as CalendarComponent } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
 
 interface RecurringSettingsTabProps {
-  project: any;
+  service: any;
 }
 
-export function RecurringSettingsTab({ project }: RecurringSettingsTabProps) {
-  // State management
-  const [isRecurringActive, setIsRecurringActive] = useState(true);
-  const [autoCreateEnabled, setAutoCreateEnabled] = useState(true);
-  const [nextDueDate, setNextDueDate] = useState<Date | undefined>(new Date(project.endDate));
-  const [showIncompleteOnly, setShowIncompleteOnly] = useState(false);
+export function RecurringSettingsTab({ service }: RecurringSettingsTabProps) {
+  // Read-only state
+  const isRecurringActive = true;
+  const autoCreateEnabled = true;
+  const nextDueDate = new Date(service.endDate);
+  const showIncompleteOnly = false;
 
   // Calculate next occurrence based on frequency
   const calculateNextOccurrence = (lastDate: Date) => {
     const next = new Date(lastDate);
-    if (project.recurringFrequency === "Monthly") {
+    if (service.recurringFrequency === "Monthly") {
       next.setMonth(next.getMonth() + 1);
-    } else if (project.recurringFrequency === "Quarterly") {
+    } else if (service.recurringFrequency === "Quarterly") {
       next.setMonth(next.getMonth() + 3);
-    } else if (project.recurringFrequency === "Annually") {
+    } else if (service.recurringFrequency === "Annually") {
       next.setFullYear(next.getFullYear() + 1);
     }
     return next;
   };
 
-  // Generate previous project history with realistic data
-  const generateProjectHistory = () => {
+  // Generate previous service history with realistic data
+  const generateServiceHistory = () => {
     const history = [];
     const currentDate = new Date();
-    let iterDate = new Date(project.startDate);
+    let iterDate = new Date(service.startDate);
     
     for (let i = 0; i < 6; i++) {
       const isCompleted = Math.random() > 0.2; // 80% completion rate
@@ -66,13 +51,13 @@ export function RecurringSettingsTab({ project }: RecurringSettingsTabProps) {
       const endDate = calculateNextOccurrence(startDate);
       
       history.push({
-        id: `${project.id}-hist-${i}`,
-        name: `${project.name} - ${format(startDate, "MMM yyyy")}`,
+        id: `${service.id}-hist-${i}`,
+        name: `${service.name} - ${format(startDate, "MMM yyyy")}`,
         startDate: startDate,
         endDate: endDate,
-        status: i === 0 ? project.status : (isCompleted ? "completed" : "delayed"),
+        status: i === 0 ? service.status : (isCompleted ? "completed" : "delayed"),
         completedDate: isCompleted ? endDate : null,
-        progress: i === 0 ? project.progress : (isCompleted ? 100 : Math.floor(Math.random() * 80)),
+        progress: i === 0 ? service.progress : (isCompleted ? 100 : Math.floor(Math.random() * 80)),
       });
       
       // Move to next period
@@ -82,21 +67,17 @@ export function RecurringSettingsTab({ project }: RecurringSettingsTabProps) {
     return history;
   };
 
-  const projectHistory = generateProjectHistory();
+  const serviceHistory = generateServiceHistory();
   const filteredHistory = showIncompleteOnly 
-    ? projectHistory.filter(p => p.status !== "completed")
-    : projectHistory;
+    ? serviceHistory.filter(p => p.status !== "completed")
+    : serviceHistory;
 
   // Calculate statistics
-  const totalProjects = projectHistory.length;
-  const completedProjects = projectHistory.filter(p => p.status === "completed").length;
-  const completionRate = Math.round((completedProjects / totalProjects) * 100);
-  const incompleteProjects = totalProjects - completedProjects;
+  const totalServices = serviceHistory.length;
+  const completedServices = serviceHistory.filter(p => p.status === "completed").length;
+  const completionRate = Math.round((completedServices / totalServices) * 100);
+  const incompleteServices = totalServices - completedServices;
 
-  const handleCreateNextProject = () => {
-    console.log("Creating next recurring project...");
-    // In a real app, this would trigger project creation
-  };
 
   const renderStatusBadge = (status: string) => {
     switch (status) {
@@ -148,7 +129,7 @@ export function RecurringSettingsTab({ project }: RecurringSettingsTabProps) {
         <CardHeader>
           <CardTitle className="text-lg">Recurring Configuration</CardTitle>
           <CardDescription>
-            Manage your recurring project settings
+            Manage your recurring service settings
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -157,50 +138,15 @@ export function RecurringSettingsTab({ project }: RecurringSettingsTabProps) {
             {/* Status Card */}
             <div className="border rounded-lg p-4 space-y-3">
               <div className="text-sm font-medium text-muted-foreground">Status</div>
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="p-0 h-auto hover:bg-transparent">
-                    <Badge 
-                      variant="secondary" 
-                      className={cn(
-                        "text-sm cursor-pointer transition-colors",
-                        isRecurringActive 
-                          ? "bg-green-50 text-green-700 border-green-200 hover:bg-green-100 dark:bg-green-950 dark:text-green-400 dark:border-green-800 dark:hover:bg-green-900" 
-                          : "bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-700 dark:hover:bg-gray-750"
-                      )}
-                    >
-                      <div className="flex items-center gap-1.5">
-                        <div className={cn(
-                          "h-2 w-2 rounded-full",
-                          isRecurringActive ? "bg-green-600 dark:bg-green-500" : "bg-gray-600 dark:bg-gray-400"
-                        )} />
-                        {isRecurringActive ? "Active" : "Inactive"}
-                        <ChevronDown className="h-3 w-3 ml-0.5" />
-                      </div>
-                    </Badge>
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="start">
-                  <DropdownMenuItem 
-                    onClick={() => setIsRecurringActive(true)}
-                    className="cursor-pointer"
-                  >
-                    <div className="flex items-center gap-2">
-                      <div className="h-2 w-2 rounded-full bg-green-600 dark:bg-green-500" />
-                      <span>Active</span>
-                    </div>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem 
-                    onClick={() => setIsRecurringActive(false)}
-                    className="cursor-pointer"
-                  >
-                    <div className="flex items-center gap-2">
-                      <div className="h-2 w-2 rounded-full bg-gray-600 dark:bg-gray-400" />
-                      <span>Inactive</span>
-                    </div>
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+              <Badge 
+                variant="secondary" 
+                className="bg-green-50 text-green-700 border-green-200 dark:bg-green-950 dark:text-green-400 dark:border-green-800"
+              >
+                <div className="flex items-center gap-1.5">
+                  <div className="h-2 w-2 rounded-full bg-green-600 dark:bg-green-500" />
+                  Active
+                </div>
+              </Badge>
             </div>
 
             {/* Frequency Card */}
@@ -208,124 +154,48 @@ export function RecurringSettingsTab({ project }: RecurringSettingsTabProps) {
               <div className="text-sm font-medium text-muted-foreground">Frequency</div>
               <Badge variant="outline" className="font-medium">
                 <RefreshCw className="h-3 w-3 mr-1" />
-                {project.recurringFrequency}
+                {service.recurringFrequency}
               </Badge>
             </div>
 
             {/* Auto-create Card */}
             <div className="border rounded-lg p-4 space-y-3">
               <div className="text-sm font-medium text-muted-foreground">Auto-create</div>
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild disabled={!isRecurringActive}>
-                  <Button variant="ghost" className="p-0 h-auto hover:bg-transparent" disabled={!isRecurringActive}>
-                    <Badge 
-                      variant="secondary" 
-                      className={cn(
-                        "text-sm transition-colors",
-                        isRecurringActive ? "cursor-pointer" : "cursor-not-allowed opacity-60",
-                        autoCreateEnabled && isRecurringActive
-                          ? "bg-green-50 text-green-700 border-green-200 hover:bg-green-100 dark:bg-green-950 dark:text-green-400 dark:border-green-800 dark:hover:bg-green-900" 
-                          : "bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-700 dark:hover:bg-gray-750"
-                      )}
-                    >
-                      <div className="flex items-center gap-1.5">
-                        {autoCreateEnabled ? "✓ Enabled" : "Disabled"}
-                        {isRecurringActive && <ChevronDown className="h-3 w-3 ml-0.5" />}
-                      </div>
-                    </Badge>
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="start">
-                  <DropdownMenuItem 
-                    onClick={() => setAutoCreateEnabled(true)}
-                    className="cursor-pointer"
-                  >
-                    <div className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-green-600 dark:text-green-400" />
-                      <span>Enable Auto-create</span>
-                    </div>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem 
-                    onClick={() => setAutoCreateEnabled(false)}
-                    className="cursor-pointer"
-                  >
-                    <div className="flex items-center gap-2">
-                      <XCircle className="h-4 w-4 text-gray-600 dark:text-gray-400" />
-                      <span>Disable Auto-create</span>
-                    </div>
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+              <Badge 
+                variant="secondary" 
+                className="bg-green-50 text-green-700 border-green-200 dark:bg-green-950 dark:text-green-400 dark:border-green-800"
+              >
+                ✓ Enabled
+              </Badge>
             </div>
           </div>
 
           {/* Next Due Date Card */}
           <div className="border rounded-lg p-4 space-y-3">
             <div className="text-sm font-medium text-muted-foreground">Next Due Date</div>
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <CalendarDays className="h-4 w-4 text-muted-foreground" />
-                <span className="font-medium">
-                  {nextDueDate ? format(nextDueDate, "MMMM d, yyyy") : "Not scheduled"}
-                </span>
-              </div>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    disabled={!isRecurringActive}
-                  >
-                    Select Different Date
-                  </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0" align="end">
-                  <CalendarComponent
-                    mode="single"
-                    selected={nextDueDate}
-                    onSelect={setNextDueDate}
-                    initialFocus
-                  />
-                </PopoverContent>
-              </Popover>
+            <div className="flex items-center gap-2">
+              <CalendarDays className="h-4 w-4 text-muted-foreground" />
+              <span className="font-medium">
+                {nextDueDate ? format(nextDueDate, "MMMM d, yyyy") : "Not scheduled"}
+              </span>
             </div>
           </div>
 
-          {/* Create Project Button */}
-          <Button 
-            onClick={handleCreateNextProject}
-            variant="outline"
-            className="w-full"
-            size="lg"
-            disabled={!isRecurringActive}
-          >
-            <Plus className="mr-2 h-4 w-4" />
-            Create Next Project Now
-          </Button>
         </CardContent>
       </Card>
 
-      {/* Project History Card */}
+      {/* Service History Card */}
       <Card>
         <CardHeader>
           <div className="flex items-center justify-between">
             <div>
               <CardTitle className="text-lg flex items-center gap-2">
                 <History className="h-5 w-5" />
-                Project History
+                Service History
               </CardTitle>
               <CardDescription>
-                View all previous instances of this recurring project
+                View all previous instances of this recurring service
               </CardDescription>
-            </div>
-            <div className="flex items-center gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setShowIncompleteOnly(!showIncompleteOnly)}
-              >
-                {showIncompleteOnly ? "Show All" : "Show Incomplete"}
-              </Button>
             </div>
           </div>
         </CardHeader>
@@ -341,13 +211,13 @@ export function RecurringSettingsTab({ project }: RecurringSettingsTabProps) {
             <div className="flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-blue-600" />
               <span className="text-sm text-muted-foreground">Total:</span>
-              <span className="text-sm font-semibold">{totalProjects}</span>
+              <span className="text-sm font-semibold">{totalServices}</span>
             </div>
             
             <div className="flex items-center gap-2">
               <AlertCircle className="h-4 w-4 text-yellow-600" />
               <span className="text-sm text-muted-foreground">Incomplete:</span>
-              <span className="text-sm font-semibold text-yellow-600">{incompleteProjects}</span>
+              <span className="text-sm font-semibold text-yellow-600">{incompleteServices}</span>
             </div>
           </div>
 

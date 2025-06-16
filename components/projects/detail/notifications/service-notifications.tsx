@@ -21,20 +21,20 @@ interface Notification {
   priority: "high" | "medium" | "low";
 }
 
-interface Project {
-  // Add other project properties as needed
+interface Service {
+  // Add other service properties as needed
   [key: string]: any;
 }
 
 interface NotificationProps {
-  project: Project;
+  service: Service;
 }
 
 interface NotificationItemProps {
   notification: Notification;
 }
 
-export function ProjectNotifications({ project }: NotificationProps) {
+export function ServiceNotifications({ service }: NotificationProps) {
   const [searchQuery, setSearchQuery] = useState("");
   
   // Sample notifications data - in a real app this would come from the project or API

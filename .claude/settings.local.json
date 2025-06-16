@@ -14,7 +14,10 @@
       "Bash(npx next build:*)",
       "Bash(timeout 10 npm run dev)",
       "Bash(npx postcss:*)",
-      "Bash(timeout 5 npm run dev)"
+      "Bash(timeout 5 npm run dev)",
+      "Bash(mv:*)",
+      "Bash(ls:*)",
+      "Bash(sed:*)"
     ],
     "deny": []
   }

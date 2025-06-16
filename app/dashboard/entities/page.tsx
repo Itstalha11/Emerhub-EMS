@@ -27,6 +27,8 @@ const mockEntities = [
     office: 'Jakarta',
     type: 'PT (Limited Liability)',
     status: 'registered',
+    registrationNumber: '9120384756',
+    taxId: '81.209.374.9-111.000',
     clientOwner: {
       name: 'John Anderson',
       email: 'john.anderson@techcorp.com'
@@ -40,6 +42,8 @@ const mockEntities = [
     office: 'Ho Chi Minh City',
     type: 'Limited Liability Company',
     status: 'in-process',
+    registrationNumber: 'VN7654321',
+    taxId: 'VN8765432109',
     clientOwner: {
       name: 'Sarah Chen',
       email: 'sarah.chen@innovate.vn'
@@ -53,6 +57,8 @@ const mockEntities = [
     office: 'Dubai',
     type: 'Limited Liability Company',
     status: 'archived',
+    registrationNumber: 'AE9876543',
+    taxId: 'TAX1234567UAE',
     clientOwner: {
       name: 'Ahmed Al-Rashid',
       email: 'ahmed.rashid@globalventures.ae'
@@ -70,6 +76,9 @@ export default function EntitiesPage() {
 
   // Filter entities based on search and filters
   const filteredEntities = mockEntities.filter((entity) => {
+    // Exclude archived entities
+    if (entity.status === 'archived') return false;
+
     // Search filter
     const matchesSearch = entity.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       entity.type.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -107,14 +116,6 @@ export default function EntitiesPage() {
       <PageHeader
         title="Entities"
         description="Manage legal entities and their compliance requirements"
-        action={
-          <Link href="/dashboard/entities/create">
-            <Button>
-              <Plus className="mr-2 h-4 w-4" />
-              Create Entity
-            </Button>
-          </Link>
-        }
       />
 
       <EntityFilters 

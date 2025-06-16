@@ -1,23 +1,11 @@
 "use client";
 
 import { useState } from 'react';
-import { FileText, Upload, Download, Eye, File, Shield, Briefcase, Folder, X, Calendar } from 'lucide-react';
+import { FileText, Download, Eye, File } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { 
-  Dialog, 
-  DialogContent, 
-  DialogDescription, 
-  DialogFooter, 
-  DialogHeader, 
-  DialogTitle 
-} from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { formatDate, getStatusBadgeClass, getStatusBadgeVariant } from '@/lib/utils';
+import { formatDate } from '@/lib/utils';
 
 interface Document {
   id: string;
@@ -33,8 +21,7 @@ interface DocumentSectionProps {
   documents: Document[];
   title?: string;
   description?: string;
-  onUpload?: () => void;
-  entityType?: 'project' | 'entity'; // For context-specific styling
+  entityType?: 'project' | 'entity' | 'service'; // For context-specific styling
 }
 
 // Get the appropriate file icon based on document type
@@ -64,81 +51,11 @@ export function DocumentSection({
   documents, 
   title = "Documents", 
   description,
-  onUpload,
   entityType = 'entity'
 }: DocumentSectionProps) {
   const [activeTab, setActiveTab] = useState('all');
-  const [showUploadDialog, setShowUploadDialog] = useState(false);
-  const [uploadForm, setUploadForm] = useState({
-    category: '',
-    documentType: '',
-    name: '',
-    description: '',
-    expiryDate: '',
-    file: null as File | null
-  });
 
-  const govtDocumentTypes = [
-    'Certificate of Incorporation',
-    'Business License',
-    'Tax Registration Certificate',
-    'Trade License',
-    'Commercial License',
-    'Investment Certificate',
-    'VAT Registration',
-    'Work Permit',
-    'Other Government Document'
-  ];
 
-  const handleUploadClick = () => {
-    setShowUploadDialog(true);
-  };
-
-  const handleCloseDialog = () => {
-    setShowUploadDialog(false);
-    setUploadForm({
-      category: '',
-      documentType: '',
-      name: '',
-      description: '',
-      expiryDate: '',
-      file: null
-    });
-  };
-
-  const handleFormChange = (field: string, value: string) => {
-    setUploadForm(prev => ({
-      ...prev,
-      [field]: value
-    }));
-  };
-
-  const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0] || null;
-    setUploadForm(prev => ({
-      ...prev,
-      file
-    }));
-  };
-
-  const handleSubmit = () => {
-    console.log('Uploading document:', uploadForm);
-    // In a real application, this would upload the file and create the document
-    if (onUpload) {
-      onUpload();
-    }
-    handleCloseDialog();
-  };
-
-  const isFormValid = () => {
-    if (!uploadForm.category || !uploadForm.file) return false;
-    
-    if (uploadForm.category === 'Govt issued Documents') {
-      return uploadForm.documentType && uploadForm.expiryDate;
-    } else {
-      return uploadForm.name && uploadForm.description && uploadForm.expiryDate;
-    }
-  };
   
   // Filter documents by category
   const govtDocs = documents.filter(doc => doc.category === 'Govt issued Documents');
@@ -163,13 +80,9 @@ export function DocumentSection({
               <FileText className="h-8 w-8 text-muted-foreground" />
             </div>
             <h3 className="text-lg font-medium mb-2">No documents in this category</h3>
-            <p className="text-muted-foreground max-w-sm mx-auto mb-6">
-              Upload documents to keep everything organized in one place.
+            <p className="text-muted-foreground max-w-sm mx-auto">
+              No documents available in this category.
             </p>
-            <Button onClick={handleUploadClick}>
-              <Upload className="mr-2 h-4 w-4" />
-              Upload Document
-            </Button>
           </CardContent>
         </Card>
       );
@@ -229,10 +142,6 @@ export function DocumentSection({
             {defaultDescription}
           </p>
         </div>
-        <Button onClick={handleUploadClick}>
-          <Upload className="mr-2 h-4 w-4" />
-          Upload Document
-        </Button>
       </div>
       
       {/* Filter Tabs */}
@@ -272,135 +181,6 @@ export function DocumentSection({
         {renderDocumentGrid(getFilteredDocuments(activeTab))}
       </div>
 
-      {/* Upload Document Dialog */}
-      <Dialog open={showUploadDialog} onOpenChange={setShowUploadDialog}>
-        <DialogContent className="max-w-md">
-          <DialogHeader>
-            <DialogTitle>Upload Document</DialogTitle>
-            <DialogDescription>
-              Add a new document to your entity records.
-            </DialogDescription>
-          </DialogHeader>
-          
-          <div className="space-y-4">
-            {/* Document Category */}
-            <div className="space-y-2">
-              <Label htmlFor="category">Document Category *</Label>
-              <Select
-                value={uploadForm.category}
-                onValueChange={(value) => handleFormChange('category', value)}
-              >
-                <SelectTrigger>
-                  <SelectValue placeholder="Select category" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="Govt issued Documents">Govt issued Documents</SelectItem>
-                  <SelectItem value="Internal Documents">Internal Documents</SelectItem>
-                  <SelectItem value="Extra Documents">Extra Documents</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-
-            {/* Government Document Type */}
-            {uploadForm.category === 'Govt issued Documents' && (
-              <div className="space-y-2">
-                <Label htmlFor="documentType">Document Type *</Label>
-                <Select
-                  value={uploadForm.documentType}
-                  onValueChange={(value) => handleFormChange('documentType', value)}
-                >
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select document type" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {govtDocumentTypes.map((type) => (
-                      <SelectItem key={type} value={type}>
-                        {type}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-            )}
-
-            {/* Name for Internal/Extra Documents */}
-            {(uploadForm.category === 'Internal Documents' || uploadForm.category === 'Extra Documents') && (
-              <div className="space-y-2">
-                <Label htmlFor="name">Document Name *</Label>
-                <Input
-                  id="name"
-                  value={uploadForm.name}
-                  onChange={(e) => handleFormChange('name', e.target.value)}
-                  placeholder="Enter document name"
-                />
-              </div>
-            )}
-
-            {/* Description for Internal/Extra Documents */}
-            {(uploadForm.category === 'Internal Documents' || uploadForm.category === 'Extra Documents') && (
-              <div className="space-y-2">
-                <Label htmlFor="description">Description *</Label>
-                <Textarea
-                  id="description"
-                  value={uploadForm.description}
-                  onChange={(e) => handleFormChange('description', e.target.value)}
-                  placeholder="Enter document description"
-                  rows={3}
-                />
-              </div>
-            )}
-
-            {/* Expiry Date */}
-            {uploadForm.category && (
-              <div className="space-y-2">
-                <Label htmlFor="expiryDate">Expiry Date *</Label>
-                <Input
-                  id="expiryDate"
-                  type="date"
-                  value={uploadForm.expiryDate}
-                  onChange={(e) => handleFormChange('expiryDate', e.target.value)}
-                />
-              </div>
-            )}
-
-            {/* File Upload */}
-            <div className="space-y-2">
-              <Label htmlFor="file-upload">Select File *</Label>
-              <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
-                <input
-                  id="file-upload"
-                  type="file"
-                  accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
-                  onChange={handleFileSelect}
-                  className="hidden"
-                />
-                <label htmlFor="file-upload" className="cursor-pointer">
-                  <Upload className="h-8 w-8 mx-auto mb-2 text-gray-400" />
-                  <p className="text-sm text-gray-600">
-                    {uploadForm.file ? uploadForm.file.name : 'Click to upload or drag and drop'}
-                  </p>
-                  <p className="text-xs text-gray-500 mt-1">
-                    PDF, JPG, PNG, DOC up to 10MB
-                  </p>
-                </label>
-              </div>
-            </div>
-          </div>
-          
-          <DialogFooter>
-            <Button type="button" variant="outline" onClick={handleCloseDialog}>
-              Cancel
-            </Button>
-            <Button 
-              type="button" 
-              onClick={handleSubmit}
-              disabled={!isFormValid()}
-            >
-              Upload Document
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }

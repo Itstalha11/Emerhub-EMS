@@ -1,13 +1,23 @@
 export interface Service {
   id: string;
   name: string;
+  status: "pending" | "in-progress" | "completed" | "delayed";
+  entity: string;
   market: string;
-  description: string;
-  category?: string;
-  companyType?: string;
+  startDate: Date;
+  endDate: Date;
+  progress: number;
   isRecurring: boolean;
-  frequency?: string;
-  steps: Step[];
+  recurringFrequency?: string;
+  serviceTemplate: string;
+  assignedTo: string;
+  assignedAvatar: string;
+  totalSteps: number;
+  completedSteps: number;
+  description: string;
+  activities: ServiceActivity[];
+  todos: ServiceTodo[];
+  documents: ServiceDocument[];
 }
 
 export interface Step {
@@ -50,42 +60,29 @@ export interface Entity {
   accountId: string;
 }
 
-export interface Project {
-  id: string;
-  name: string;
-  status: "pending" | "in-progress" | "completed" | "delayed";
-  entity: string;
-  market: string;
-  startDate: Date;
-  endDate: Date;
-  progress: number;
-  isRecurring: boolean;
-  recurringFrequency?: string;
-  serviceTemplate: string;
-  assignedTo: string;
-  assignedAvatar: string;
-  totalSteps: number;
-  completedSteps: number;
-  description: string;
-  activities: ProjectActivity[];
-  todos: ProjectTodo[];
-  documents: ProjectDocument[];
-}
+// Legacy Project type - kept for backward compatibility
+export type Project = Service;
 
-export interface ProjectActivity {
+export interface ServiceActivity {
   id: number;
   action: string;
   timestamp: Date;
   user: string;
 }
 
-export interface ProjectTodo {
+// Legacy type alias
+export type ProjectActivity = ServiceActivity;
+
+export interface ServiceTodo {
   id: number;
   title: string;
   completed: boolean;
 }
 
-export interface ProjectDocument {
+// Legacy type alias
+export type ProjectTodo = ServiceTodo;
+
+export interface ServiceDocument {
   id: number;
   name: string;
   type: string;
@@ -93,15 +90,21 @@ export interface ProjectDocument {
   uploadDate: Date;
 }
 
-export interface ProjectStep {
+// Legacy type alias
+export type ProjectDocument = ServiceDocument;
+
+export interface ServiceStep {
   id: string;
   title: string;
   status: "not_started" | "in_progress" | "completed";
   order: number;
-  tasks: ProjectTask[];
+  tasks: ServiceTask[];
 }
 
-export interface ProjectTask {
+// Legacy type alias
+export type ProjectStep = ServiceStep;
+
+export interface ServiceTask {
   id: string;
   title: string;
   description?: string;
@@ -110,3 +113,6 @@ export interface ProjectTask {
   completedDate?: Date;
   status: "not_started" | "in_progress" | "completed";
 }
+
+// Legacy type alias
+export type ProjectTask = ServiceTask;

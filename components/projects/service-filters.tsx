@@ -4,14 +4,14 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Search, Globe, Filter } from "lucide-react";
 
-const PROJECT_STATUS = {
+const SERVICE_STATUS = {
   PENDING: "pending",
   IN_PROGRESS: "in-progress",
   COMPLETED: "completed",
   DELAYED: "delayed",
 };
 
-interface ProjectFiltersProps {
+interface ServiceFiltersProps {
   searchQuery: string;
   setSearchQuery: (query: string) => void;
   statusFilter: string;
@@ -23,7 +23,7 @@ interface ProjectFiltersProps {
   markets: string[];
 }
 
-export function ProjectFilters({ 
+export function ServiceFilters({ 
   searchQuery, 
   setSearchQuery, 
   statusFilter, 
@@ -33,7 +33,7 @@ export function ProjectFilters({
   typeFilter, 
   setTypeFilter,
   markets
-}: ProjectFiltersProps) {
+}: ServiceFiltersProps) {
   return (
     <div className="space-y-4 mb-8">
       {/* Search Section */}
@@ -41,7 +41,7 @@ export function ProjectFilters({
         <div className="relative max-w-md">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
           <Input
-            placeholder="Search projects by name, ID, or entity..."
+            placeholder="Search services by name, ID, or entity..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-10 w-full"
@@ -63,10 +63,10 @@ export function ProjectFilters({
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">All Statuses</SelectItem>
-              <SelectItem value={PROJECT_STATUS.PENDING}>Pending</SelectItem>
-              <SelectItem value={PROJECT_STATUS.IN_PROGRESS}>In Progress</SelectItem>
-              <SelectItem value={PROJECT_STATUS.COMPLETED}>Completed</SelectItem>
-              <SelectItem value={PROJECT_STATUS.DELAYED}>Delayed</SelectItem>
+              <SelectItem value={SERVICE_STATUS.PENDING}>Pending</SelectItem>
+              <SelectItem value={SERVICE_STATUS.IN_PROGRESS}>In Progress</SelectItem>
+              <SelectItem value={SERVICE_STATUS.COMPLETED}>Completed</SelectItem>
+              <SelectItem value={SERVICE_STATUS.DELAYED}>Delayed</SelectItem>
             </SelectContent>
           </Select>
 

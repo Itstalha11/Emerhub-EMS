@@ -88,7 +88,7 @@ interface FormData {
   companyName: string;
   dealValue: string;
   googleDriveLink: string;
-  projectName: string;
+  serviceName: string;
   agreementLink: string;
   agreementSigned: boolean;
   deadline: Date | undefined;
@@ -166,13 +166,13 @@ const mockAccounts: Account[] = [
 
 import { useSearchParams } from "next/navigation";
 import { useEffect } from "react";
-import { MOCK_PROJECTS } from "@/components/projects/mock-data";
+import { MOCK_SERVICES } from "@/components/projects/mock-data";
 
-export default function NewProjectPage() {
+export default function NewServicePage() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const editProjectId = searchParams.get('edit');
-  const isEditMode = !!editProjectId;
+  const editServiceId = searchParams.get('edit');
+  const isEditMode = !!editServiceId;
   
   const [formData, setFormData] = useState<FormData>({
     country: "",
@@ -182,7 +182,7 @@ export default function NewProjectPage() {
     companyName: "",
     dealValue: "",
     googleDriveLink: "",
-    projectName: "",
+    serviceName: "",
     agreementLink: "",
     agreementSigned: false,
     deadline: undefined,
@@ -198,28 +198,28 @@ export default function NewProjectPage() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
 
-  // Load project data if in edit mode
+  // Load service data if in edit mode
   useEffect(() => {
-    if (isEditMode && editProjectId) {
-      const project = MOCK_PROJECTS.find(p => p.id === editProjectId);
-      if (project) {
-        // Map project data to form data
+    if (isEditMode && editServiceId) {
+      const service = MOCK_SERVICES.find(s => s.id === editServiceId);
+      if (service) {
+        // Map service data to form data
         setFormData({
-          country: project.market?.toLowerCase() || "",
-          office: "", // This would need to be derived from project data
-          service: project.serviceTemplate?.toLowerCase().replace(/ /g, '-') || "",
+          country: service.market?.toLowerCase() || "",
+          office: "", // This would need to be derived from service data
+          service: service.serviceTemplate?.toLowerCase().replace(/ /g, '-') || "",
           hubspotDealId: "", // Not in mock data
-          companyName: project.entity || "",
+          companyName: service.entity || "",
           dealValue: "", // Not in mock data
           googleDriveLink: "", // Not in mock data
-          projectName: project.name || "",
+          serviceName: service.name || "",
           agreementLink: "", // Not in mock data
           agreementSigned: false,
-          deadline: project.endDate || undefined,
+          deadline: service.endDate || undefined,
         });
 
         // Set the selected account (mock for now)
-        const account = mockAccounts.find(acc => acc.contacts.some(c => c.name === project.assignedTo));
+        const account = mockAccounts.find(acc => acc.contacts.some(c => c.name === service.assignedTo));
         if (account) {
           setSelectedAccount(account);
           const primaryContact = account.contacts.find(c => c.isPrimary) || account.contacts[0];
@@ -229,7 +229,7 @@ export default function NewProjectPage() {
         }
       }
     }
-  }, [isEditMode, editProjectId]);
+  }, [isEditMode, editServiceId]);
 
   const handleInputChange = (field: keyof FormData, value: string | boolean | Date | undefined) => {
     setFormData((prev) => ({
@@ -299,26 +299,26 @@ export default function NewProjectPage() {
     setSubmitted(true);
     
     if (validateForm()) {
-      // Generate project name if not provided
-      if (!formData.projectName) {
-        const projectName = `${formData.service.split('-').map(word => 
+      // Generate service name if not provided
+      if (!formData.serviceName) {
+        const serviceName = `${formData.service.split('-').map(word => 
           word.charAt(0).toUpperCase() + word.slice(1)
         ).join(' ')} - ${formData.companyName}`;
         
         setFormData(prev => ({
           ...prev,
-          projectName,
+          serviceName,
         }));
       }
       
-      // TODO: Handle project creation
-      console.log("Creating project:", {
+      // TODO: Handle service creation
+      console.log("Creating service:", {
         ...formData,
         account: selectedAccount,
         contacts: selectedContacts,
       });
       
-      // Redirect back to projects page
+      // Redirect back to services page
       router.push('/dashboard/projects');
     }
   };
@@ -346,14 +346,14 @@ export default function NewProjectPage() {
           className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground transition-colors mb-4"
         >
           <ArrowLeft className="mr-2 h-4 w-4" />
-          Back to projects
+          Back to services
         </Link>
         
-        <h2 className="text-3xl font-bold tracking-tight">{isEditMode ? 'Edit Project' : 'Create New Project'}</h2>
+        <h2 className="text-3xl font-bold tracking-tight">{isEditMode ? 'Edit Service' : 'Create New Service'}</h2>
         <p className="text-muted-foreground max-w-3xl">
           {isEditMode 
-            ? 'Update the project information below. All required fields are marked with an asterisk (*).'
-            : 'Complete the form below to create a new project in the Emerhub Entity Management System. All required fields are marked with an asterisk (*).'}
+            ? 'Update the service information below. All required fields are marked with an asterisk (*).'
+            : 'Complete the form below to create a new service in the Emerhub Entity Management System. All required fields are marked with an asterisk (*).'}
         </p>
       </div>
       
@@ -368,8 +368,8 @@ export default function NewProjectPage() {
                   <div className="text-sm">
                     <p className="font-medium text-amber-900">Edit Mode</p>
                     <p className="text-amber-700 mt-1">
-                      Country, Service Type, and Account cannot be changed after project creation. 
-                      You can update contacts and other project details.
+                      Country, Service Type, and Account cannot be changed after service creation. 
+                      You can update contacts and other service details.
                     </p>
                   </div>
                 </div>
@@ -384,7 +384,7 @@ export default function NewProjectPage() {
                   <div>
                     <CardTitle>Location Information</CardTitle>
                     <CardDescription>
-                      Specify the market and office location for this project
+                      Specify the market and office location for this service
                     </CardDescription>
                   </div>
                 </div>
@@ -403,7 +403,7 @@ export default function NewProjectPage() {
                             <HelpCircle className="h-3.5 w-3.5 text-muted-foreground" />
                           </TooltipTrigger>
                           <TooltipContent>
-                            <p>Select the country where this project will be executed</p>
+                            <p>Select the country where this service will be executed</p>
                           </TooltipContent>
                         </Tooltip>
                       </TooltipProvider>
@@ -476,9 +476,9 @@ export default function NewProjectPage() {
                     <Briefcase className="h-5 w-5 text-primary" />
                   </div>
                   <div>
-                    <CardTitle>Project Details</CardTitle>
+                    <CardTitle>Service Details</CardTitle>
                     <CardDescription>
-                      Enter the main information about this project
+                      Enter the main information about this service
                     </CardDescription>
                   </div>
                 </div>
@@ -575,10 +575,10 @@ export default function NewProjectPage() {
                       )}
                     </div>
                     
-                    {/* Project Name */}
+                    {/* Service Name */}
                     <div className="space-y-2">
-                      <Label htmlFor="projectName" className="flex items-center gap-1">
-                        Project Name
+                      <Label htmlFor="serviceName" className="flex items-center gap-1">
+                        Service Name
                         <TooltipProvider>
                           <Tooltip>
                             <TooltipTrigger asChild>
@@ -591,9 +591,9 @@ export default function NewProjectPage() {
                         </TooltipProvider>
                       </Label>
                       <Input
-                        id="projectName"
-                        value={formData.projectName}
-                        onChange={(e) => handleInputChange("projectName", e.target.value)}
+                        id="serviceName"
+                        value={formData.serviceName}
+                        onChange={(e) => handleInputChange("serviceName", e.target.value)}
                         placeholder="Leave blank for auto-generation"
                       />
                     </div>
@@ -611,7 +611,7 @@ export default function NewProjectPage() {
                   <div>
                     <CardTitle>Account Information</CardTitle>
                     <CardDescription>
-                      Select account which will be associated with this project
+                      Select account which will be associated with this service
                     </CardDescription>
                   </div>
                 </div>
@@ -629,7 +629,7 @@ export default function NewProjectPage() {
                           <HelpCircle className="h-3.5 w-3.5 text-muted-foreground" />
                         </TooltipTrigger>
                         <TooltipContent>
-                          <p>An account is required for each project</p>
+                          <p>An account is required for each service</p>
                         </TooltipContent>
                       </Tooltip>
                     </TooltipProvider>
@@ -965,7 +965,7 @@ export default function NewProjectPage() {
                   Cancel
                 </Button>
                 <Button type="submit">
-                  {isEditMode ? 'Update Project' : 'Create Project'}
+                  {isEditMode ? 'Update Service' : 'Create Service'}
                 </Button>
               </CardFooter>
             </Card>
@@ -977,22 +977,22 @@ export default function NewProjectPage() {
           <div className="space-y-6 sticky top-0">
             <Card>
               <CardHeader>
-                <CardTitle>{isEditMode ? 'Edit Project Guide' : 'New Project Guide'}</CardTitle>
+                <CardTitle>{isEditMode ? 'Edit Service Guide' : 'New Service Guide'}</CardTitle>
                 <CardDescription>
-                  {isEditMode ? 'Update your project effectively' : 'How to create an effective project'}
+                  {isEditMode ? 'Update your service effectively' : 'How to create an effective service'}
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4 text-sm">
                   <p className="text-muted-foreground">
-                    Creating a well-structured project helps ensure smooth service delivery and client satisfaction.
+                    Creating a well-structured service helps ensure smooth service delivery and client satisfaction.
                   </p>
                   
                   <div className="space-y-3">
                     <h4 className="font-medium">Key Information Needed:</h4>
                     <div className="flex items-start gap-2">
                       <CheckCircle2 className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                      <p className="text-muted-foreground">Basic project details (service, location)</p>
+                      <p className="text-muted-foreground">Basic service details (type, location)</p>
                     </div>
                     <div className="flex items-start gap-2">
                       <CheckCircle2 className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
@@ -1005,7 +1005,7 @@ export default function NewProjectPage() {
                   </div>
                   
                   <p className="text-muted-foreground">
-                    Once created, your project will be available to team members and progress can be tracked through the timeline.
+                    Once created, your service will be available to team members and progress can be tracked through the timeline.
                   </p>
                 </div>
               </CardContent>
@@ -1013,9 +1013,9 @@ export default function NewProjectPage() {
             
           <Card>
               <CardHeader>
-                <CardTitle>Project Preview</CardTitle>
+                <CardTitle>Service Preview</CardTitle>
                 <CardDescription>
-                  How your project will appear
+                  How your service will appear
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -1024,10 +1024,10 @@ export default function NewProjectPage() {
                     <div className="flex items-center gap-2 mb-2">
                       <div className="h-2 w-2 rounded-full bg-primary"></div>
                       <h3 className="font-medium">
-                        {formData.projectName || 
+                        {formData.serviceName || 
                          (formData.service && formData.companyName ? 
                             `${formData.service.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')} - ${formData.companyName}` : 
-                            'Project Name')}
+                            'Service Name')}
                       </h3>
                     </div>
                     
@@ -1048,7 +1048,7 @@ export default function NewProjectPage() {
                   </div>
                   
                   <div className="bg-muted p-3 rounded-lg text-sm">
-                    <p className="text-muted-foreground">This is a preview of how your project will appear. Complete all required fields to create your project.</p>
+                    <p className="text-muted-foreground">This is a preview of how your service will appear. Complete all required fields to create your service.</p>
                   </div>
                 </div>
               </CardContent>

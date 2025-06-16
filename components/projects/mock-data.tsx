@@ -1,17 +1,17 @@
-// Project status options
-export const PROJECT_STATUS = {
+// Service status options
+export const SERVICE_STATUS = {
   PENDING: "pending" as const,
   IN_PROGRESS: "in-progress" as const,
   COMPLETED: "completed" as const,
   DELAYED: "delayed" as const,
 };
 
-// Mock data for projects
-export const MOCK_PROJECTS = [
+// Mock data for services
+export const MOCK_SERVICES = [
   {
     id: "PRJ001",
     name: "Company Incorporation in Vietnam",
-    status: PROJECT_STATUS.IN_PROGRESS,
+    status: SERVICE_STATUS.IN_PROGRESS,
     entity: "TechVentures LLC",
     market: "Vietnam",
     startDate: new Date("2025-01-15"),
@@ -50,7 +50,7 @@ export const MOCK_PROJECTS = [
   {
     id: "PRJ002",
     name: "Monthly Payroll Processing",
-    status: PROJECT_STATUS.PENDING,
+    status: SERVICE_STATUS.PENDING,
     entity: "Global Solutions Inc.",
     market: "Indonesia",
     startDate: new Date("2025-02-01"),
@@ -78,7 +78,7 @@ export const MOCK_PROJECTS = [
   {
     id: "PRJ003",
     name: "Annual Tax Compliance",
-    status: PROJECT_STATUS.COMPLETED,
+    status: SERVICE_STATUS.COMPLETED,
     entity: "TechVentures LLC",
     market: "Vietnam",
     startDate: new Date("2024-12-01"),
@@ -116,7 +116,7 @@ export const MOCK_PROJECTS = [
   {
     id: "PRJ004",
     name: "Business License Renewal",
-    status: PROJECT_STATUS.DELAYED,
+    status: SERVICE_STATUS.DELAYED,
     entity: "DataDrive Technologies",
     market: "Philippines",
     startDate: new Date("2025-01-10"),
@@ -149,7 +149,7 @@ export const MOCK_PROJECTS = [
   {
     id: "PRJ005",
     name: "Employee Work Permit",
-    status: PROJECT_STATUS.IN_PROGRESS,
+    status: SERVICE_STATUS.IN_PROGRESS,
     entity: "Global Solutions Inc.",
     market: "Indonesia",
     startDate: new Date("2025-01-20"),
@@ -186,7 +186,7 @@ export const MOCK_PROJECTS = [
   {
     id: "PRJ006",
     name: "Quarterly VAT Filing",
-    status: PROJECT_STATUS.PENDING,
+    status: SERVICE_STATUS.PENDING,
     entity: "TechVentures LLC",
     market: "Vietnam",
     startDate: new Date("2025-02-15"),

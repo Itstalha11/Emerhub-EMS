@@ -1,15 +1,15 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ProjectTimeline } from "./timeline/project-timeline";
-import { ProjectFiles } from "./files/project-files";
-import { ProjectNotifications } from "./notifications/project-notifications";
-import { ProjectActivity } from "./activity/project-activity";
+import { ServiceTimeline } from "./timeline/service-timeline";
+import { ServiceFiles } from "./files/service-files";
+import { ServiceNotifications } from "./notifications/service-notifications";
+import { ServiceActivity } from "./activity/service-activity";
 import { RecurringSettingsTab } from "./tabs/recurring-settings-tab";
 
-interface ProjectDetailTabsProps {
-  project: any;
+interface ServiceDetailTabsProps {
+  service: any;
 }
 
-export function ProjectDetailTabs({ project }: ProjectDetailTabsProps) {
+export function ServiceDetailTabs({ service }: ServiceDetailTabsProps) {
   return (
     <Tabs defaultValue="timeline" className="space-y-6">
       <TabsList className="bg-transparent p-0 h-auto border-b border-gray-200 w-auto gap-6">
@@ -37,7 +37,7 @@ export function ProjectDetailTabs({ project }: ProjectDetailTabsProps) {
         >
           Recent Activity
         </TabsTrigger>
-        {project.isRecurring && (
+        {service.isRecurring && (
           <TabsTrigger 
             value="recurring-settings" 
             className="py-2 px-0 rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none text-gray-500 data-[state=active]:text-primary data-[state=active]:font-medium"
@@ -49,28 +49,28 @@ export function ProjectDetailTabs({ project }: ProjectDetailTabsProps) {
       
       {/* Timeline Tab */}
       <TabsContent value="timeline">
-        <ProjectTimeline project={project} />
+        <ServiceTimeline service={service} />
       </TabsContent>
       
       {/* Notifications Tab */}
       <TabsContent value="notifications">
-        <ProjectNotifications project={project} />
+        <ServiceNotifications service={service} />
       </TabsContent>
       
       {/* Files Tab */}
       <TabsContent value="files">
-        <ProjectFiles project={project} />
+        <ServiceFiles service={service} />
       </TabsContent>
       
       {/* Activity Tab */}
       <TabsContent value="activity">
-        <ProjectActivity project={project} />
+        <ServiceActivity service={service} />
       </TabsContent>
       
       {/* Recurring Settings Tab */}
-      {project.isRecurring && (
+      {service.isRecurring && (
         <TabsContent value="recurring-settings">
-          <RecurringSettingsTab project={project} />
+          <RecurringSettingsTab service={service} />
         </TabsContent>
       )}
     </Tabs>

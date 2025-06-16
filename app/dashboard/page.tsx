@@ -1,60 +1,84 @@
 "use client";
 
-import { useState } from 'react'
 import Link from 'next/link'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { PageHeader } from '@/components/ui/page-header'
 import { RecentUpdates } from '@/components/updates/RecentUpdates'
-import { CreateServiceDialog } from '@/components/services/create-service-dialog'
-import { AccountCreateDialog } from '@/components/dashboard/account-create-dialog'
 import { 
   Users, 
   Building2, 
   FileText, 
-  TrendingUp, 
-  Plus, 
   ArrowRight, 
   AlertTriangle, 
   Clock, 
   CheckCircle2,
   Calendar,
-  Target
+  Target,
+  Activity,
+  Briefcase
 } from 'lucide-react'
 
-const quickActions = [
+const statsData = [
   {
-    title: "Create New Account",
-    description: "Set up a new corporate account",
+    title: "Total Entities",
+    value: "24",
+    change: "+2 this month",
     icon: Building2,
-    action: "createAccount",
     color: "text-blue-600",
-    bgColor: "bg-blue-50 hover:bg-blue-100"
+    bgColor: "bg-blue-50"
   },
   {
-    title: "New Project", 
-    description: "Start a new client project",
-    icon: FileText,
-    href: "/dashboard/projects/new",
+    title: "Active Tasks",
+    value: "18",
+    change: "+5 this week",
+    icon: Activity,
     color: "text-green-600",
-    bgColor: "bg-green-50 hover:bg-green-100"
+    bgColor: "bg-green-50"
   },
   {
-    title: "Create Service",
-    description: "Design a new service template", 
-    icon: TrendingUp,
-    action: "createService",
+    title: "Documents",
+    value: "156",
+    change: "+12 this month",
+    icon: FileText,
     color: "text-purple-600",
-    bgColor: "bg-purple-50 hover:bg-purple-100"
+    bgColor: "bg-purple-50"
   },
   {
-    title: "Add Entity",
-    description: "Register a new entity",
-    icon: Users,
-    href: "/dashboard/entities/create", 
+    title: "Services",
+    value: "8",
+    change: "+1 this month",
+    icon: Briefcase,
     color: "text-orange-600",
-    bgColor: "bg-orange-50 hover:bg-orange-100"
+    bgColor: "bg-orange-50"
+  }
+]
+
+const recentEntities = [
+  {
+    id: 1,
+    name: "PT Emerhub Indonesia",
+    type: "PT (Limited Liability Company)",
+    country: "Indonesia",
+    status: "Active",
+    lastUpdated: "2024-03-10"
+  },
+  {
+    id: 2,
+    name: "Tech Solutions Ltd",
+    type: "Private Limited Company",
+    country: "Singapore",
+    status: "Active",
+    lastUpdated: "2024-03-08"
+  },
+  {
+    id: 3,
+    name: "Digital Corp PTE",
+    type: "Private Limited Company",
+    country: "Singapore",
+    status: "Pending",
+    lastUpdated: "2024-03-05"
   }
 ]
 
@@ -85,10 +109,34 @@ const priorityTasks = [
   }
 ]
 
+const recentDocuments = [
+  {
+    id: 1,
+    name: "Certificate of Incorporation",
+    entity: "PT Emerhub Indonesia",
+    type: "Legal Document",
+    uploadDate: "2024-03-12",
+    status: "Approved"
+  },
+  {
+    id: 2,
+    name: "Tax Registration Certificate",
+    entity: "Tech Solutions Ltd",
+    type: "Tax Document",
+    uploadDate: "2024-03-11",
+    status: "Under Review"
+  },
+  {
+    id: 3,
+    name: "Business License",
+    entity: "Digital Corp PTE",
+    type: "License",
+    uploadDate: "2024-03-10",
+    status: "Approved"
+  }
+]
+
 export default function DashboardPage() {
-  const [showCreateServiceDialog, setShowCreateServiceDialog] = useState(false);
-  const [showCreateAccountDialog, setShowCreateAccountDialog] = useState(false);
-  
   const getPriorityColor = (priority: string) => {
     switch (priority) {
       case "High": return "text-red-600 bg-red-50"
@@ -114,88 +162,71 @@ export default function DashboardPage() {
         description="Overview of your Emerhub staff portal activities"
       />
 
-      {/* Quick Actions */}
+      {/* Stats Cards */}
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {statsData.map((stat) => {
+          const Icon = stat.icon
+          return (
+            <Card key={stat.title}>
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-muted-foreground">{stat.title}</p>
+                    <p className="text-2xl font-bold">{stat.value}</p>
+                    <p className="text-xs text-muted-foreground mt-1">{stat.change}</p>
+                  </div>
+                  <div className={`p-3 rounded-lg ${stat.bgColor}`}>
+                    <Icon className={`h-6 w-6 ${stat.color}`} />
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          )
+        })}
+      </div>
+
+      {/* Entities List */}
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Plus className="h-5 w-5 text-primary" />
-            Quick Actions
+            <Building2 className="h-5 w-5 text-primary" />
+            Recent Entities
           </CardTitle>
           <CardDescription>
-            Common tasks and shortcuts to get things done faster
+            Your most recently updated entities
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {quickActions.map((action) => {
-              const Icon = action.icon
-              
-              if (action.action === 'createService') {
-                return (
-                  <div 
-                    key={action.title} 
-                    onClick={() => setShowCreateServiceDialog(true)}
-                    className={`group flex items-center gap-4 rounded-lg border p-4 transition-all duration-200 hover:shadow-md hover:scale-[1.02] cursor-pointer ${action.bgColor}`}
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {recentEntities.map((entity) => (
+              <div key={entity.id} className="group p-4 rounded-lg border hover:shadow-md transition-all cursor-pointer">
+                <div className="flex items-start justify-between mb-2">
+                  <div className="flex-1">
+                    <h3 className="font-medium text-sm group-hover:text-primary transition-colors">
+                      {entity.name}
+                    </h3>
+                    <p className="text-xs text-muted-foreground mt-1">{entity.type}</p>
+                  </div>
+                  <Badge 
+                    variant={entity.status === 'Active' ? 'default' : 'secondary'} 
+                    className="text-xs"
                   >
-                    <div className="p-2 rounded-lg bg-background/80 dark:bg-background/60">
-                      <Icon className={`h-5 w-5 ${action.color}`} />
-                    </div>
-                    <div className="flex-1 space-y-1">
-                      <p className="text-sm font-medium leading-none group-hover:text-foreground transition-colors">
-                        {action.title}
-                      </p>
-                      <p className="text-xs text-muted-foreground group-hover:text-foreground/80 transition-colors">
-                        {action.description}
-                      </p>
-                    </div>
-                    <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-foreground/80 transition-colors" />
-                  </div>
-                )
-              }
-              
-              if (action.action === 'createAccount') {
-                return (
-                  <div 
-                    key={action.title} 
-                    onClick={() => setShowCreateAccountDialog(true)}
-                    className={`group flex items-center gap-4 rounded-lg border p-4 transition-all duration-200 hover:shadow-md hover:scale-[1.02] cursor-pointer ${action.bgColor}`}
-                  >
-                    <div className="p-2 rounded-lg bg-background/80 dark:bg-background/60">
-                      <Icon className={`h-5 w-5 ${action.color}`} />
-                    </div>
-                    <div className="flex-1 space-y-1">
-                      <p className="text-sm font-medium leading-none group-hover:text-foreground transition-colors">
-                        {action.title}
-                      </p>
-                      <p className="text-xs text-muted-foreground group-hover:text-foreground/80 transition-colors">
-                        {action.description}
-                      </p>
-                    </div>
-                    <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-foreground/80 transition-colors" />
-                  </div>
-                )
-              }
-              
-              return (
-                <Link key={action.title} href={action.href!}>
-                  <div className={`group flex items-center gap-4 rounded-lg border p-4 transition-all duration-200 hover:shadow-md hover:scale-[1.02] cursor-pointer ${action.bgColor}`}>
-                    <div className="p-2 rounded-lg bg-background/80 dark:bg-background/60">
-                      <Icon className={`h-5 w-5 ${action.color}`} />
-                    </div>
-                    <div className="flex-1 space-y-1">
-                      <p className="text-sm font-medium leading-none group-hover:text-foreground transition-colors">
-                        {action.title}
-                      </p>
-                      <p className="text-xs text-muted-foreground group-hover:text-foreground/80 transition-colors">
-                        {action.description}
-                      </p>
-                    </div>
-                    <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-foreground/80 transition-colors" />
-                  </div>
-                </Link>
-              )
-            })}
+                    {entity.status}
+                  </Badge>
+                </div>
+                <div className="flex items-center justify-between text-xs text-muted-foreground">
+                  <span>{entity.country}</span>
+                  <span>Updated {new Date(entity.lastUpdated).toLocaleDateString()}</span>
+                </div>
+              </div>
+            ))}
           </div>
+          <Link href="/dashboard/entities" className="block">
+            <Button variant="outline" size="sm" className="w-full mt-4">
+              <ArrowRight className="h-3 w-3 mr-2" />
+              View All Entities
+            </Button>
+          </Link>
         </CardContent>
       </Card>
 
@@ -261,16 +292,54 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
       </div>
-      
-      <CreateServiceDialog 
-        open={showCreateServiceDialog} 
-        onOpenChange={setShowCreateServiceDialog} 
-      />
-      
-      <AccountCreateDialog 
-        open={showCreateAccountDialog} 
-        onOpenChange={setShowCreateAccountDialog} 
-      />
+
+      {/* Recent Documents */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <FileText className="h-5 w-5 text-primary" />
+            Recent Documents
+          </CardTitle>
+          <CardDescription>
+            Recently uploaded and updated documents
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-3">
+            {recentDocuments.map((doc) => (
+              <div key={doc.id} className="group flex items-center gap-4 p-3 rounded-lg hover:bg-muted/50 transition-colors cursor-pointer">
+                <div className="p-2 rounded-lg bg-blue-50">
+                  <FileText className="h-4 w-4 text-blue-600" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <p className="font-medium text-sm group-hover:text-primary transition-colors truncate">
+                      {doc.name}
+                    </p>
+                    <Badge 
+                      variant={doc.status === 'Approved' ? 'default' : 'secondary'} 
+                      className="text-xs flex-shrink-0"
+                    >
+                      {doc.status}
+                    </Badge>
+                  </div>
+                  <p className="text-xs text-muted-foreground">{doc.entity}</p>
+                  <div className="flex items-center justify-between mt-1">
+                    <span className="text-xs text-muted-foreground">{doc.type}</span>
+                    <span className="text-xs text-muted-foreground">
+                      {new Date(doc.uploadDate).toLocaleDateString()}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <Button variant="outline" size="sm" className="w-full mt-4">
+            <ArrowRight className="h-3 w-3 mr-2" />
+            View All Documents
+          </Button>
+        </CardContent>
+      </Card>
     </div>
   )
 }

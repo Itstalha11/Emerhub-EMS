@@ -70,10 +70,6 @@ export default function EntityDetailsClient({
   const [activeTab, setActiveTab] = useState('overview');
   const [entityStatus, setEntityStatus] = useState(entity.status);
 
-  const handleDocumentUpload = () => {
-    // Handle document upload for entity
-    console.log('Upload document for entity', entity.id);
-  };
 
   const handleStatusChange = (newStatus: string) => {
     setEntityStatus(newStatus);
@@ -313,7 +309,6 @@ export default function EntityDetailsClient({
               documents={entity.documents || []}
               title="Entity Documents"
               description="All official documents related to this entity"
-              onUpload={handleDocumentUpload}
               entityType="entity"
             />
           </TabsContent>
