@@ -6,7 +6,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SaveIcon, ChevronLeftIcon, Settings, Workflow, Activity, Calendar, Users } from "lucide-react";
 import Link from "next/link";
 import { ServiceBasicDetailsSection, ServiceBasicFormValues } from "./ServiceBasicDetailsSection";
-import { ServiceScheduleSection, ServiceScheduleFormValues } from "./ServiceScheduleSection";
 import { ServiceClientVisibilitySection, ServiceClientVisibilityFormValues } from "./ServiceClientVisibilitySection";
 import { StepType } from "./ServiceStepsSection";
 import { TaskType } from "./ServiceTasksSection";
@@ -94,11 +93,6 @@ export function ServiceEditor({ service, initialSteps, initialTasks }: ServiceEd
     // In a real app, you would save this data to your backend
   };
 
-  // Handle form submission for service schedule
-  const handleScheduleSubmit = (data: ServiceScheduleFormValues) => {
-    console.log("Schedule updated:", data);
-    // In a real app, you would save this data to your backend
-  };
 
   // Handle form submission for client visibility
   const handleClientVisibilitySubmit = (data: ServiceClientVisibilityFormValues) => {
@@ -339,13 +333,6 @@ export function ServiceEditor({ service, initialSteps, initialTasks }: ServiceEd
           Service Details
         </TabsTrigger>
         <TabsTrigger 
-          value="schedule" 
-          className="py-2 px-0 rounded-none border-b-2 border-transparent data-[state=active]:border-gray-800 bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none text-gray-500 data-[state=active]:text-gray-800 data-[state=active]:font-medium flex items-center gap-2"
-        >
-          <Calendar className="h-4 w-4" />
-          Schedule
-        </TabsTrigger>
-        <TabsTrigger 
           value="visibility" 
           className="py-2 px-0 rounded-none border-b-2 border-transparent data-[state=active]:border-gray-800 bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none text-gray-500 data-[state=active]:text-gray-800 data-[state=active]:font-medium flex items-center gap-2"
         >
@@ -375,12 +362,6 @@ export function ServiceEditor({ service, initialSteps, initialTasks }: ServiceEd
         />
       </TabsContent>
 
-      <TabsContent value="schedule" className="space-y-6">
-        <ServiceScheduleSection 
-          service={service} 
-          onSubmit={handleScheduleSubmit}
-        />
-      </TabsContent>
 
       <TabsContent value="visibility" className="space-y-6">
         <ServiceClientVisibilitySection 

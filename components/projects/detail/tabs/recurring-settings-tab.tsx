@@ -125,65 +125,7 @@ export function RecurringSettingsTab({ service }: RecurringSettingsTabProps) {
   return (
     <div className="space-y-6">
       {/* Unified Recurring Configuration Card */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-lg">Recurring Configuration</CardTitle>
-          <CardDescription>
-            Manage your recurring service settings
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          {/* Mini Cards Grid */}
-          <div className="grid gap-4 md:grid-cols-3">
-            {/* Status Card */}
-            <div className="border rounded-lg p-4 space-y-3">
-              <div className="text-sm font-medium text-muted-foreground">Status</div>
-              <Badge 
-                variant="secondary" 
-                className="bg-green-50 text-green-700 border-green-200 dark:bg-green-950 dark:text-green-400 dark:border-green-800"
-              >
-                <div className="flex items-center gap-1.5">
-                  <div className="h-2 w-2 rounded-full bg-green-600 dark:bg-green-500" />
-                  Active
-                </div>
-              </Badge>
-            </div>
-
-            {/* Frequency Card */}
-            <div className="border rounded-lg p-4 space-y-3">
-              <div className="text-sm font-medium text-muted-foreground">Frequency</div>
-              <Badge variant="outline" className="font-medium">
-                <RefreshCw className="h-3 w-3 mr-1" />
-                {service.recurringFrequency}
-              </Badge>
-            </div>
-
-            {/* Auto-create Card */}
-            <div className="border rounded-lg p-4 space-y-3">
-              <div className="text-sm font-medium text-muted-foreground">Auto-create</div>
-              <Badge 
-                variant="secondary" 
-                className="bg-green-50 text-green-700 border-green-200 dark:bg-green-950 dark:text-green-400 dark:border-green-800"
-              >
-                ✓ Enabled
-              </Badge>
-            </div>
-          </div>
-
-          {/* Next Due Date Card */}
-          <div className="border rounded-lg p-4 space-y-3">
-            <div className="text-sm font-medium text-muted-foreground">Next Due Date</div>
-            <div className="flex items-center gap-2">
-              <CalendarDays className="h-4 w-4 text-muted-foreground" />
-              <span className="font-medium">
-                {nextDueDate ? format(nextDueDate, "MMMM d, yyyy") : "Not scheduled"}
-              </span>
-            </div>
-          </div>
-
-        </CardContent>
-      </Card>
-
+      
       {/* Service History Card */}
       <Card>
         <CardHeader>
