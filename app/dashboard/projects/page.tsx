@@ -164,14 +164,7 @@ export default function ServicesPage() {
       <PageHeader
         title={`Services (${MOCK_SERVICES.length})`}
         description="Manage your services and track their progress"
-        action={
-          <Link href="/dashboard/projects/new">
-            <Button>
-              <Plus className="mr-2 h-4 w-4" />
-              Create Service
-            </Button>
-          </Link>
-        }
+        action={false}
       />
 
       <ServiceFilters 

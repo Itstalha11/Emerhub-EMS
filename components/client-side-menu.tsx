@@ -19,7 +19,8 @@ import {
   Monitor,
   Globe,
   Check,
-  ChevronsUpDown
+  ChevronsUpDown,
+  Users
 } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import {
@@ -118,6 +119,14 @@ const catalogItems = [
     title: "Service Catalog",
     url: "/dashboard/service-catalog",
     icon: Globe,
+  },
+];
+
+const corporateItems = [
+  {
+    title: "Settings",
+    url: "/dashboard/settings",
+    icon: Settings,
   },
 ];
 
@@ -227,6 +236,26 @@ export function ClientSideMenu() {
                 href={item.url}
                 className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-all hover:text-primary ${
                   pathname.startsWith(item.url) 
+                    ? "bg-muted font-medium text-primary" 
+                    : "text-muted-foreground"
+                }`}
+              >
+                <item.icon className="h-4 w-4" />
+                <span className="group-data-[collapsible=icon]:hidden">{item.title}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <div className="px-3 py-2">
+          <h2 className="mb-2 px-4 text-sm font-semibold tracking-tight">Corporate Accounts</h2>
+          <div className="space-y-1">
+            {corporateItems.map((item) => (
+              <Link
+                key={item.title}
+                href={item.url}
+                className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-all hover:text-primary ${
+                  pathname === item.url || pathname.startsWith(item.url)
                     ? "bg-muted font-medium text-primary" 
                     : "text-muted-foreground"
                 }`}

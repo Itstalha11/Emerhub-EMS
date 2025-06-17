@@ -15,7 +15,6 @@ import {
   PaginationPrevious,
 } from '@/components/ui/pagination'
 import { Plus } from 'lucide-react'
-import { CreateServiceDialog } from '@/components/services/create-service-dialog'
 
 // Mock data for services
 const mockServices = [
@@ -57,7 +56,6 @@ export default function ServicesPage() {
   const [marketFilter, setMarketFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all');
   const [currentPage, setCurrentPage] = useState(1);
-  const [createDialogOpen, setCreateDialogOpen] = useState(false);
   const itemsPerPage = 10;
 
   // Filter services based on current filters
@@ -90,12 +88,6 @@ export default function ServicesPage() {
       <PageHeader
         title="Services"
         description="Create and manage service templates and workflows"
-        action={
-          <Button onClick={() => setCreateDialogOpen(true)}>
-            <Plus className="mr-2 h-4 w-4" />
-            Create Service
-          </Button>
-        }
       />
 
       <ServiceFilters 
@@ -166,11 +158,6 @@ export default function ServicesPage() {
           </Pagination>
         </div>
       )}
-      
-      <CreateServiceDialog 
-        open={createDialogOpen} 
-        onOpenChange={setCreateDialogOpen} 
-      />
     </div>
   )
 }

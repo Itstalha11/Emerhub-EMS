@@ -421,15 +421,6 @@ export default function SettingsPage() {
         </CardContent>
       </Card>
 
-      {/* Action Buttons */}
-      <div className="flex justify-end gap-2 mt-8">
-        <Button variant="outline">
-          Cancel
-        </Button>
-        <Button>
-          Save Changes
-        </Button>
-      </div>
 
       {/* Add User Dialog */}
       <Dialog open={showAddUser} onOpenChange={(open) => open ? setShowAddUser(true) : resetForm()}>
