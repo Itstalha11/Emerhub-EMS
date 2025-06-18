@@ -3,7 +3,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Calendar, Clock, RefreshCw, History, AlertCircle, CheckCircle2, CalendarDays, TrendingUp, FileText } from "lucide-react";
+import { Calendar, Clock, RefreshCw, History, AlertCircle, CheckCircle2, CalendarDays, FileText } from "lucide-react";
 import { format } from "date-fns";
 import {
   Table,
@@ -72,12 +72,6 @@ export function RecurringSettingsTab({ service }: RecurringSettingsTabProps) {
     ? serviceHistory.filter(p => p.status !== "completed")
     : serviceHistory;
 
-  // Calculate statistics
-  const totalServices = serviceHistory.length;
-  const completedServices = serviceHistory.filter(p => p.status === "completed").length;
-  const completionRate = Math.round((completedServices / totalServices) * 100);
-  const incompleteServices = totalServices - completedServices;
-
 
   const renderStatusBadge = (status: string) => {
     switch (status) {
@@ -133,7 +127,7 @@ export function RecurringSettingsTab({ service }: RecurringSettingsTabProps) {
             <div>
               <CardTitle className="text-lg flex items-center gap-2">
                 <History className="h-5 w-5" />
-                Service History
+                Service History ({filteredHistory.length})
               </CardTitle>
               <CardDescription>
                 View all previous instances of this recurring service
@@ -142,27 +136,6 @@ export function RecurringSettingsTab({ service }: RecurringSettingsTabProps) {
           </div>
         </CardHeader>
         <CardContent className="space-y-6">
-          {/* Performance Stats */}
-          <div className="flex flex-wrap gap-4 pb-4 border-b">
-            <div className="flex items-center gap-2">
-              <TrendingUp className="h-4 w-4 text-green-600" />
-              <span className="text-sm text-muted-foreground">Completion Rate:</span>
-              <span className="text-sm font-semibold text-green-600">{completionRate}%</span>
-            </div>
-            
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-blue-600" />
-              <span className="text-sm text-muted-foreground">Total:</span>
-              <span className="text-sm font-semibold">{totalServices}</span>
-            </div>
-            
-            <div className="flex items-center gap-2">
-              <AlertCircle className="h-4 w-4 text-yellow-600" />
-              <span className="text-sm text-muted-foreground">Incomplete:</span>
-              <span className="text-sm font-semibold text-yellow-600">{incompleteServices}</span>
-            </div>
-          </div>
-
           {/* History Table */}
           <div className="border rounded-lg overflow-hidden">
             <Table>
