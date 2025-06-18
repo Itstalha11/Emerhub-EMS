@@ -59,6 +59,7 @@ const catalogServices = [
     market: "Vietnam",
     duration: "2-4 weeks",
     popularity: "high",
+    compatibility: "entity", // entity, account, or both
     features: [
       "Certificate of Incorporation",
       "Business License",
@@ -76,6 +77,7 @@ const catalogServices = [
     market: "Indonesia",
     duration: "Monthly/Quarterly",
     popularity: "high",
+    compatibility: "both",
     features: [
       "Monthly Tax Filing",
       "Quarterly Reports",
@@ -93,6 +95,7 @@ const catalogServices = [
     market: "Philippines",
     duration: "3-6 weeks",
     popularity: "medium",
+    compatibility: "entity",
     features: [
       "Work Permit Application",
       "Visa Processing",
@@ -110,6 +113,7 @@ const catalogServices = [
     market: "Singapore",
     duration: "Monthly",
     popularity: "medium",
+    compatibility: "entity",
     features: [
       "Monthly Payroll Processing",
       "Social Insurance Management",
@@ -127,6 +131,7 @@ const catalogServices = [
     market: "Malaysia",
     duration: "1-2 weeks",
     popularity: "medium",
+    compatibility: "both",
     features: [
       "Contract Review",
       "Legal Opinion",
@@ -144,6 +149,7 @@ const catalogServices = [
     market: "Thailand",
     duration: "2-3 weeks", 
     popularity: "low",
+    compatibility: "both",
     features: [
       "Compliance Assessment",
       "Risk Analysis",
@@ -161,6 +167,7 @@ const catalogServices = [
     market: "Vietnam",
     duration: "Annually",
     popularity: "high",
+    compatibility: "entity",
     features: [
       "License Monitoring",
       "Renewal Processing",
@@ -178,6 +185,7 @@ const catalogServices = [
     market: "Indonesia",
     duration: "4-8 weeks",
     popularity: "medium",
+    compatibility: "account",
     features: [
       "Market Analysis",
       "Regulatory Assessment", 
@@ -195,6 +203,7 @@ const catalogServices = [
     market: "Singapore",
     duration: "12-16 weeks",
     popularity: "high",
+    compatibility: "account",
     features: [
       "Digital Strategy Development",
       "Cloud Migration Services",
@@ -252,17 +261,19 @@ export default function ServiceCatalogPage() {
   }, [searchQuery, categoryFilter, marketFilter, typeFilter]);
 
 
-  const getTypeBadge = (type: string) => {
-    const typeConfig = {
-      "one-time": { color: "bg-purple-100 text-purple-800 border-purple-300", label: "One-Time" },
-      "recurring": { color: "bg-orange-100 text-orange-800 border-orange-300", label: "Recurring" }
+  const getCompatibilityBadge = (compatibility: string) => {
+    const compatibilityConfig = {
+      "entity": { color: "bg-blue-100 text-blue-800 border-blue-300", label: "Entity Only", icon: Building2 },
+      "account": { color: "bg-green-100 text-green-800 border-green-300", label: "Account Only", icon: Users },
+      "both": { color: "bg-indigo-100 text-indigo-800 border-indigo-300", label: "Entity & Account", icon: Globe }
     };
 
-    const config = typeConfig[type as keyof typeof typeConfig] || typeConfig["one-time"];
+    const config = compatibilityConfig[compatibility as keyof typeof compatibilityConfig] || compatibilityConfig["both"];
+    const Icon = config.icon;
 
     return (
       <Badge variant="outline" className={`${config.color} border font-medium px-3 py-1`}>
-        <Clock className="h-3 w-3 mr-1.5" />
+        <Icon className="h-3 w-3 mr-1.5" />
         {config.label}
       </Badge>
     );
@@ -376,9 +387,6 @@ export default function ServiceCatalogPage() {
                     <div className="space-y-2">
                       <div className="flex items-start justify-between gap-2">
                         <h3 className="font-semibold text-lg leading-tight">{service.name}</h3>
-                        <div className="flex-shrink-0">
-                          {getTypeBadge(service.type)}
-                        </div>
                       </div>
                       <div className="flex items-center gap-2 text-sm text-muted-foreground">
                         <span>{service.category}</span>
@@ -409,6 +417,10 @@ export default function ServiceCatalogPage() {
                         <span>{service.market}</span>
                       </span>
                     </div>
+
+                    {/* Compatibility */}
+                    <div className="flex items-center gap-2">
+                      {getCompatibilityBadge(service.compatibility)}</div>
 
                     {/* Actions */}
                     <div className="flex items-center gap-2">
@@ -515,8 +527,6 @@ export default function ServiceCatalogPage() {
                       {selectedService.name}
                     </DialogTitle>
                     <div className="flex items-center gap-2 mb-4">
-                      {getTypeBadge(selectedService.type)}
-                      <span className="text-sm text-muted-foreground">•</span>
                       <span className="text-sm text-muted-foreground">{selectedService.category}</span>
                       <span className="text-sm text-muted-foreground">•</span>
                       <span className="text-sm text-muted-foreground">{selectedService.duration}</span>
@@ -540,6 +550,19 @@ export default function ServiceCatalogPage() {
                   <div className="flex items-center gap-2">
                     <span className="text-base">{COUNTRY_FLAGS[selectedService.market]}</span>
                     <span className="text-sm">{selectedService.market}</span>
+                  </div>
+                </div>
+
+                {/* Compatibility Information */}
+                <div>
+                  <h3 className="font-medium mb-2">Service Compatibility</h3>
+                  <div className="flex items-center gap-2">
+                    {getCompatibilityBadge(selectedService.compatibility)}
+                    <span className="text-sm text-muted-foreground">
+                      {selectedService.compatibility === 'entity' && 'This service is available for entities only'}
+                      {selectedService.compatibility === 'account' && 'This service is available for accounts only'}
+                      {selectedService.compatibility === 'both' && 'This service is available for both entities and accounts'}
+                    </span>
                   </div>
                 </div>
 

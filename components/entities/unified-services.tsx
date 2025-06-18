@@ -64,6 +64,10 @@ interface Service {
   assignedTo: string;
   price?: number;
   previousIncomplete?: boolean; // For recurring services where previous instance wasn't completed
+  currentPendingTask?: {
+    title: string;
+    assignedTo: "Client" | "Emerhub";
+  };
 }
 
 interface UnifiedServicesProps {
@@ -85,7 +89,11 @@ const MOCK_SERVICES: Service[] = [
     startDate: "2024-01-15",
     nextDueDate: "2024-03-15",
     description: "Initial company registration and licensing",
-    assignedTo: "Sarah Chen"
+    assignedTo: "Sarah Chen",
+    currentPendingTask: {
+      title: "Submit company name options",
+      assignedTo: "Client"
+    }
   },
   {
     id: "SRV-002",
@@ -98,7 +106,11 @@ const MOCK_SERVICES: Service[] = [
     startDate: "2024-02-01",
     nextDueDate: "2024-04-01",
     description: "Work permit application for foreign employee",
-    assignedTo: "Michael Wong"
+    assignedTo: "Michael Wong",
+    currentPendingTask: {
+      title: "Upload passport and qualification documents",
+      assignedTo: "Client"
+    }
   },
   // Recurring services
   {
@@ -358,6 +370,24 @@ export function UnifiedServices({ services = MOCK_SERVICES, entityId }: UnifiedS
                       <div className="flex items-center gap-3">
                         <Progress value={service.progress} className="flex-1 h-2" />
                         <span className="text-sm font-medium">{service.progress}%</span>
+                      </div>
+                    )}
+                    
+                    {/* Current Pending Task */}
+                    {service.currentPendingTask && service.currentPendingTask.assignedTo === "Client" && (
+                      <div className="flex items-center justify-between p-3 bg-amber-50 dark:bg-amber-950/20 rounded-lg border border-amber-200 dark:border-amber-800">
+                        <div className="flex items-center gap-2">
+                          <AlertCircle className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+                          <div>
+                            <p className="text-sm font-medium text-amber-900 dark:text-amber-100">
+                              Action Required: {service.currentPendingTask.title}
+                            </p>
+                            <p className="text-xs text-amber-700 dark:text-amber-300">
+                              Waiting for client to complete this task
+                            </p>
+                          </div>
+                        </div>
+                        <ChevronRight className="h-4 w-4 text-amber-600 dark:text-amber-400" />
                       </div>
                     )}
                   </div>

@@ -25,12 +25,12 @@ export function TaskDialog({ task, trigger }: TaskDialogProps) {
   const getInitialData = () => {
     if (task.status === "reviewing-data") {
       // Sample pre-filled data based on task type
-      switch (task.type) {
-        case "filing":
+      switch (task.serviceCategory) {
+        case "tax-compliance":
           return "Annual Corporate Tax Return 2024\n\n- Gross Revenue: $2,450,000\n- Total Deductible Expenses: $1,890,000\n- Net Income: $560,000\n- Corporate Tax Due: $112,000\n\nSupporting Documents:\n- Audited Financial Statements\n- Bank Statements (Jan-Dec 2024)\n- Expense Receipts and Invoices\n- Employee Payroll Records";
-        case "registration":
+        case "business-licensing":
           return "Business License Application Details\n\n- Business Name: StartupX Digital Solutions Ltd\n- Business Type: Technology Services\n- Registered Address: 123 Innovation Drive, Tech Park\n- Business Activities: Software development, IT consulting\n- Expected Start Date: May 1, 2024\n- Number of Employees: 15\n\nRequired Documents Submitted:\n- Certificate of Incorporation\n- Lease Agreement\n- Director Identification\n- Business Plan";
-        case "compliance":
+        case "audit-services":
           return "Quarterly Compliance Review Q1 2024\n\n- All statutory filings completed on time\n- Board resolutions properly documented\n- Share register updated\n- Annual return filed\n- Tax obligations current\n\nCompliance Status: All requirements met\nNext Review Date: July 15, 2024";
         default:
           return "Client has submitted the required documentation and information for review.\n\nSubmission includes:\n- Completed forms\n- Supporting documents\n- Verification materials\n\nPlease review all materials for accuracy and completeness before approval.";
@@ -127,13 +127,6 @@ export function TaskDialog({ task, trigger }: TaskDialogProps) {
           <div className="flex justify-between items-start mb-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Building2 className="h-4 w-4" />
-                <span>Account</span>
-              </div>
-              <div className="font-medium text-base">{task.account}</div>
-            </div>
-            <div className="space-y-1 text-right">
-              <div className="flex items-center gap-2 text-sm text-muted-foreground justify-end">
                 <Calendar className="h-4 w-4" />
                 <span>Due Date</span>
               </div>

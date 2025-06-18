@@ -1,6 +1,6 @@
 "use client";
 
-import { User, ChevronDown, ChevronRight, CheckCircle } from "lucide-react";
+import { ChevronDown, ChevronRight, CheckCircle } from "lucide-react";
 import { useState } from "react";
 import { TaskItem } from "./task-item";
 import { cn } from "@/lib/utils";
@@ -19,12 +19,11 @@ interface Task {
 interface TimelineStepProps {
   title: string;
   date: string;
-  assignedTo: string;
   completed: boolean;
   tasks: Task[];
 }
 
-export function TimelineStep({ title, date, assignedTo, completed, tasks }: TimelineStepProps) {
+export function TimelineStep({ title, date, completed, tasks }: TimelineStepProps) {
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
@@ -71,11 +70,6 @@ export function TimelineStep({ title, date, assignedTo, completed, tasks }: Time
           </div>
           <div className="text-sm text-muted-foreground mt-2 flex flex-wrap gap-2 items-center">
             <span>{completed ? 'Completed' : 'Due'} {date}</span>
-            <span className="text-muted-foreground/50">•</span> 
-            <span className="inline-flex items-center gap-1.5">
-              <User className="h-3.5 w-3.5" />
-              {assignedTo}
-            </span>
           </div>
         </div>
       </div>

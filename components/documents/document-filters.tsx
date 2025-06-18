@@ -19,8 +19,6 @@ interface DocumentFiltersProps {
   setEntityFilter: (value: string) => void;
   typeFilter: string;
   setTypeFilter: (value: string) => void;
-  statusFilter: string;
-  setStatusFilter: (value: string) => void;
   entities: string[];
   documentTypes: string[];
 }
@@ -34,8 +32,6 @@ export function DocumentFilters({
   setEntityFilter,
   typeFilter,
   setTypeFilter,
-  statusFilter,
-  setStatusFilter,
   entities,
   documentTypes
 }: DocumentFiltersProps) {
@@ -106,17 +102,6 @@ export function DocumentFilters({
             </SelectContent>
           </Select>
 
-          <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-[160px]">
-              <SelectValue placeholder="All Statuses" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">All Statuses</SelectItem>
-              <SelectItem value="valid">Valid</SelectItem>
-              <SelectItem value="expiring-soon">Expiring Soon</SelectItem>
-              <SelectItem value="expired">Expired</SelectItem>
-            </SelectContent>
-          </Select>
         </div>
       </div>
     </div>

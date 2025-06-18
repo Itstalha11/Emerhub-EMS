@@ -41,8 +41,7 @@ import Link from "next/link";
 export default function TasksPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
-  const [typeFilter, setTypeFilter] = useState("all");
-  const [accountFilter, setAccountFilter] = useState("all");
+  const [serviceCategoryFilter, setServiceCategoryFilter] = useState("all");
   const [projectFilter, setProjectFilter] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 8;
@@ -52,27 +51,22 @@ export default function TasksPage() {
     // Search filter
     const matchesSearch = task.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       task.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      task.account.toLowerCase().includes(searchQuery.toLowerCase()) ||
       task.project.toLowerCase().includes(searchQuery.toLowerCase()) ||
       task.description.toLowerCase().includes(searchQuery.toLowerCase());
 
     // Status filter
     const matchesStatus = statusFilter === "all" || task.status === statusFilter;
 
-    // Type filter
-    const matchesType = typeFilter === "all" || task.type === typeFilter;
-
-    // Account filter
-    const matchesAccount = accountFilter === "all" || task.account === accountFilter;
+    // Service Category filter
+    const matchesServiceCategory = serviceCategoryFilter === "all" || task.serviceCategory === serviceCategoryFilter;
 
     // Project filter
     const matchesProject = projectFilter === "all" || task.project === projectFilter;
 
-    return matchesSearch && matchesStatus && matchesType && matchesAccount && matchesProject;
+    return matchesSearch && matchesStatus && matchesServiceCategory && matchesProject;
   });
   
-  // Get unique accounts and projects for filter dropdowns
-  const accounts = Array.from(new Set(MOCK_TASKS.map(task => task.account)));
+  // Get unique projects for filter dropdown
   const projects = Array.from(new Set(MOCK_TASKS.map(task => task.project)));
 
   // Helper functions
@@ -144,7 +138,7 @@ export default function TasksPage() {
   // Reset to first page when filters change
   useEffect(() => {
     setCurrentPage(1);
-  }, [searchQuery, statusFilter, typeFilter, accountFilter, projectFilter]);
+  }, [searchQuery, statusFilter, serviceCategoryFilter, projectFilter]);
 
   return (
     <div className="space-y-8">
@@ -158,13 +152,10 @@ export default function TasksPage() {
         setSearchQuery={setSearchQuery}
         statusFilter={statusFilter}
         setStatusFilter={setStatusFilter}
-        typeFilter={typeFilter}
-        setTypeFilter={setTypeFilter}
-        accountFilter={accountFilter}
-        setAccountFilter={setAccountFilter}
+        serviceCategoryFilter={serviceCategoryFilter}
+        setServiceCategoryFilter={setServiceCategoryFilter}
         projectFilter={projectFilter}
         setProjectFilter={setProjectFilter}
-        accounts={accounts}
         projects={projects}
       />
 
@@ -197,8 +188,6 @@ export default function TasksPage() {
                           </div>
                         </div>
                         <div className="flex items-center gap-2">
-                          <span className="text-sm text-muted-foreground">{task.account}</span>
-                          <span className="text-muted-foreground">•</span>
                           <Link 
                             href={`/dashboard/projects/${getProjectId(task.project)}`}
                             className="text-sm text-muted-foreground hover:text-primary transition-colors"
@@ -226,17 +215,8 @@ export default function TasksPage() {
                       </div>
                     </div>
 
-                    {/* Right Section - Client Assignment and Actions */}
+                    {/* Right Section - Actions */}
                     <div className="flex items-center gap-4 flex-shrink-0">
-                      <div className="text-right">
-                        <div className="text-sm font-medium text-foreground">
-                          Assigned to Client
-                        </div>
-                        <div className="text-xs text-muted-foreground">
-                          Client Action Required
-                        </div>
-                      </div>
-                      
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <Button variant="ghost" size="icon" className="h-8 w-8">
@@ -255,12 +235,6 @@ export default function TasksPage() {
                               </DropdownMenuItem>
                             }
                           />
-                          {task.status !== 'completed' && (
-                            <DropdownMenuItem>
-                              <CheckCircle2 className="h-4 w-4 mr-2" />
-                              Mark as Complete
-                            </DropdownMenuItem>
-                          )}
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </div>
@@ -281,8 +255,7 @@ export default function TasksPage() {
             <Button variant="outline" onClick={() => {
               setSearchQuery("");
               setStatusFilter("all");
-              setTypeFilter("all");
-              setAccountFilter("all");
+              setServiceCategoryFilter("all");
               setProjectFilter("all");
             }}>
               Clear Filters

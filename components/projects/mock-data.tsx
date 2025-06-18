@@ -24,6 +24,10 @@ export const MOCK_SERVICES = [
     totalSteps: 8,
     completedSteps: 5,
     description: "Complete company incorporation process including business registration certificate, tax registration, and company seal.",
+    currentPendingTask: {
+      title: "Submit company name reservation",
+      assignedTo: "Client" as const
+    },
     activities: [
       { id: 1, action: "Document review completed", timestamp: new Date("2025-01-18"), user: "Sarah Johnson" },
       { id: 2, action: "Application submitted", timestamp: new Date("2025-01-22"), user: "Sarah Johnson" },
@@ -64,6 +68,10 @@ export const MOCK_SERVICES = [
     totalSteps: 4,
     completedSteps: 0,
     description: "Process monthly payroll for 25 employees including tax calculations and social insurance contributions.",
+    currentPendingTask: {
+      title: "Submit employee attendance records",
+      assignedTo: "Client" as const
+    },
     activities: [],
     todos: [
       { id: 1, title: "Collect attendance data", completed: false },

@@ -26,7 +26,8 @@ import {
   MoreVertical,
   RefreshCw,
   AlertTriangle,
-  Settings
+  Settings,
+  ChevronRight
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -226,6 +227,25 @@ export default function ServicesPage() {
                           <span className="text-muted-foreground">{service.assignedTo}</span>
                         </div>
                       </div>
+                      
+                      {/* Pending Task Indicator */}
+                      {service.currentPendingTask && service.currentPendingTask.assignedTo === "Client" && (
+                        <div className="mt-3 flex items-center gap-2">
+                          <div className="flex items-center gap-2 text-amber-700 dark:text-amber-400">
+                            <div className="h-2 w-2 rounded-full bg-amber-500 animate-pulse"></div>
+                            <span className="text-xs font-medium uppercase tracking-wide">Pending Task:</span>
+                          </div>
+                          <Button 
+                            variant="ghost" 
+                            size="sm"
+                            className="h-auto py-1 px-2 text-xs text-amber-700 hover:text-amber-800 hover:bg-amber-50 dark:text-amber-400 dark:hover:text-amber-300 dark:hover:bg-amber-950"
+                            onClick={() => router.push(`/dashboard/projects/${service.id}?tab=timeline`)}
+                          >
+                            {service.currentPendingTask.title}
+                            <ChevronRight className="h-3 w-3 ml-1" />
+                          </Button>
+                        </div>
+                      )}
                     </div>
 
                     {/* Right Section - Progress/Status, Actions */}

@@ -19,13 +19,15 @@ const TASK_PRIORITY = {
   CRITICAL: "critical",
 };
 
-const TASK_TYPE = {
-  COMPLIANCE: "compliance",
-  DOCUMENT: "document",
-  REGISTRATION: "registration",
-  REVIEW: "review",
-  FILING: "filing",
-  PERMIT: "permit",
+const SERVICE_CATEGORIES = {
+  COMPANY_REGISTRATION: "company-registration",
+  TAX_COMPLIANCE: "tax-compliance",
+  WORK_PERMITS: "work-permits",
+  PAYROLL_SERVICES: "payroll-services",
+  BUSINESS_LICENSING: "business-licensing",
+  LEGAL_DOCUMENTATION: "legal-documentation",
+  AUDIT_SERVICES: "audit-services",
+  TRADEMARK_IP: "trademark-ip",
 };
 
 interface TaskFiltersProps {
@@ -33,13 +35,10 @@ interface TaskFiltersProps {
   setSearchQuery: (query: string) => void;
   statusFilter: string;
   setStatusFilter: (status: string) => void;
-  typeFilter: string;
-  setTypeFilter: (type: string) => void;
-  accountFilter: string;
-  setAccountFilter: (account: string) => void;
+  serviceCategoryFilter: string;
+  setServiceCategoryFilter: (category: string) => void;
   projectFilter: string;
   setProjectFilter: (project: string) => void;
-  accounts: string[];
   projects: string[];
 }
 
@@ -48,13 +47,10 @@ export function TaskFilters({
   setSearchQuery, 
   statusFilter, 
   setStatusFilter, 
-  typeFilter, 
-  setTypeFilter,
-  accountFilter,
-  setAccountFilter,
+  serviceCategoryFilter, 
+  setServiceCategoryFilter,
   projectFilter,
   setProjectFilter,
-  accounts,
   projects
 }: TaskFiltersProps) {
   return (
@@ -79,7 +75,7 @@ export function TaskFilters({
           <span>Filter by:</span>
         </div>
         
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 flex-1 max-w-4xl">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 flex-1 max-w-3xl">
           <Select value={statusFilter} onValueChange={setStatusFilter}>
             <SelectTrigger>
               <SelectValue placeholder="All Statuses" />
@@ -99,41 +95,30 @@ export function TaskFilters({
             </SelectContent>
           </Select>
 
-          <Select value={typeFilter} onValueChange={setTypeFilter}>
+          <Select value={serviceCategoryFilter} onValueChange={setServiceCategoryFilter}>
             <SelectTrigger>
-              <SelectValue placeholder="All Types" />
+              <SelectValue placeholder="All Service Categories" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All Types</SelectItem>
-              <SelectItem value={TASK_TYPE.COMPLIANCE}>Compliance</SelectItem>
-              <SelectItem value={TASK_TYPE.DOCUMENT}>Document</SelectItem>
-              <SelectItem value={TASK_TYPE.REGISTRATION}>Registration</SelectItem>
-              <SelectItem value={TASK_TYPE.REVIEW}>Review</SelectItem>
-              <SelectItem value={TASK_TYPE.FILING}>Filing</SelectItem>
-              <SelectItem value={TASK_TYPE.PERMIT}>Permit</SelectItem>
-            </SelectContent>
-          </Select>
-
-          <Select value={accountFilter} onValueChange={setAccountFilter}>
-            <SelectTrigger>
-              <Building2 className="h-4 w-4 mr-2" />
-              <SelectValue placeholder="All Accounts" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">All Accounts</SelectItem>
-              {accounts.map(account => (
-                <SelectItem key={account} value={account}>{account}</SelectItem>
-              ))}
+              <SelectItem value="all">All Service Categories</SelectItem>
+              <SelectItem value={SERVICE_CATEGORIES.COMPANY_REGISTRATION}>Company Registration</SelectItem>
+              <SelectItem value={SERVICE_CATEGORIES.TAX_COMPLIANCE}>Tax Compliance</SelectItem>
+              <SelectItem value={SERVICE_CATEGORIES.WORK_PERMITS}>Work Permits & Visas</SelectItem>
+              <SelectItem value={SERVICE_CATEGORIES.PAYROLL_SERVICES}>Payroll Services</SelectItem>
+              <SelectItem value={SERVICE_CATEGORIES.BUSINESS_LICENSING}>Business Licensing</SelectItem>
+              <SelectItem value={SERVICE_CATEGORIES.LEGAL_DOCUMENTATION}>Legal Documentation</SelectItem>
+              <SelectItem value={SERVICE_CATEGORIES.AUDIT_SERVICES}>Audit Services</SelectItem>
+              <SelectItem value={SERVICE_CATEGORIES.TRADEMARK_IP}>Trademark & IP</SelectItem>
             </SelectContent>
           </Select>
 
           <Select value={projectFilter} onValueChange={setProjectFilter}>
             <SelectTrigger>
               <FolderOpen className="h-4 w-4 mr-2" />
-              <SelectValue placeholder="All Projects" />
+              <SelectValue placeholder="All Services" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All Projects</SelectItem>
+              <SelectItem value="all">All Services</SelectItem>
               {projects.map(project => (
                 <SelectItem key={project} value={project}>{project}</SelectItem>
               ))}

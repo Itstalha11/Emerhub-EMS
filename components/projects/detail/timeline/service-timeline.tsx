@@ -5,12 +5,10 @@ import { Card, CardContent } from "@/components/ui/card";
 import { TimelineStep } from "./timeline-step";
 import { TimelineCurrentStep } from "./timeline-current-step";
 import { UpcomingStep } from "./upcoming-step";
-import { ChevronDown, ChevronRight, CheckCircle2, Circle, Clock } from "lucide-react";
+import { ChevronDown, ChevronRight, CheckCircle2, Circle } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { Progress } from "@/components/ui/progress";
-import { Button } from "@/components/ui/button";
-import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 
 interface ServiceTimelineProps {
   service: any;
@@ -18,7 +16,6 @@ interface ServiceTimelineProps {
 
 export function ServiceTimeline({ service }: ServiceTimelineProps) {
   const [isUpcomingExpanded, setIsUpcomingExpanded] = useState(true);
-  const [activeStepId, setActiveStepId] = useState("step-3"); // ID of current step
 
   // Create sample timeline steps based on the project data
   const completedSteps = [
@@ -26,7 +23,6 @@ export function ServiceTimeline({ service }: ServiceTimelineProps) {
       id: "step-1",
       title: "Initial Consultation",
       date: new Date(service.startDate),
-      completedBy: service.assignedTo,
       completed: true,
       tasks: [
         {
@@ -53,7 +49,6 @@ export function ServiceTimeline({ service }: ServiceTimelineProps) {
       id: "step-2",
       title: "Document Collection",
       date: new Date(new Date(service.startDate).getTime() + 7 * 24 * 60 * 60 * 1000), // 7 days after start
-      completedBy: "Robert Chen",
       completed: true,
       tasks: [
         {
@@ -83,7 +78,6 @@ export function ServiceTimeline({ service }: ServiceTimelineProps) {
     id: "step-3",
     title: "Name Reservation",
     description: "Reserve company name with the Indonesian Company Registry.",
-    estimatedTime: "3 working days",
     instructions: "The company name must be unique and follow Indonesian naming regulations.",
     notifications: [
       {
@@ -125,35 +119,30 @@ export function ServiceTimeline({ service }: ServiceTimelineProps) {
       id: "step-4",
       title: "Deed of Establishment",
       description: "Prepare and notarize the deed of establishment.",
-      estimatedDays: 5,
       instructions: "The deed must be prepared according to Indonesian company law and notarized by a licensed notary public. All shareholders must sign the document."
     },
     {
       id: "step-5",
       title: "Ministry of Law Approval",
       description: "Submit application to Ministry of Law and Human Rights for company approval.",
-      estimatedDays: 7,
       instructions: "The application package must include the notarized deed of establishment, proof of tax ID, and other supporting documents."
     },
     {
       id: "step-6",
       title: "Tax Registration",
       description: "Register the company for tax purposes and obtain tax ID number.",
-      estimatedDays: 4,
       instructions: "Tax registration requires company address verification, director's tax ID, and business activity codes."
     },
     {
       id: "step-7",
       title: "Business License",
       description: "Apply for and obtain the necessary business licenses.",
-      estimatedDays: 10,
       instructions: "Different business activities require specific licenses. The application process may involve multiple government agencies."
     },
     {
       id: "step-8",
       title: "Bank Account Setup",
       description: "Assist client in setting up a corporate bank account.",
-      estimatedDays: 3,
       instructions: "Required documents include company registration certificate, tax ID, and director identification. Most banks require in-person appearance by directors."
     }
   ];
@@ -163,21 +152,6 @@ export function ServiceTimeline({ service }: ServiceTimelineProps) {
   const completedStepsCount = completedSteps.length;
   const progressPercentage = Math.round((completedStepsCount / totalSteps) * 100);
 
-  // All steps for step navigator
-  const allSteps = [
-    ...completedSteps.map(step => ({ id: step.id, title: step.title, status: 'completed' })),
-    { id: currentStep.id, title: currentStep.title, status: 'current' },
-    ...upcomingSteps.map(step => ({ id: step.id, title: step.title, status: 'upcoming' }))
-  ];
-
-  // Function to scroll to step when clicked in navigator
-  const scrollToStep = (stepId: string) => {
-    const element = document.getElementById(stepId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-    setActiveStepId(stepId);
-  };
 
   return (
     <div className="space-y-6">
@@ -186,10 +160,6 @@ export function ServiceTimeline({ service }: ServiceTimelineProps) {
         <CardContent className="p-6">
           <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-4">
             <h2 className="text-xl font-semibold">Project Timeline</h2>
-            <div className="flex items-center gap-2 text-sm">
-              <Clock className="h-4 w-4 text-muted-foreground" />
-              <span className="text-foreground">Est. completion: {format(service.endDate, "MMM d, yyyy")}</span>
-            </div>
           </div>
           
           <div className="mb-4">
@@ -203,39 +173,6 @@ export function ServiceTimeline({ service }: ServiceTimelineProps) {
             </p>
           </div>
           
-          {/* Step navigator - responsive grid layout (no scrollbar needed) */}
-          <div className="mt-6">
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2">
-              {allSteps.map((step, index) => (
-                <Button
-                  key={step.id}
-                  variant={step.id === activeStepId ? "default" : "outline"}
-                  size="sm"
-                  className={cn(
-                    "text-xs h-auto px-2 py-2 text-left justify-start min-h-[2.5rem]",
-                    step.status === 'completed' && step.id !== activeStepId && "bg-green-50 text-green-700 border-green-100 dark:bg-green-950 dark:text-green-400 dark:border-green-900",
-                    step.status === 'current' && step.id !== activeStepId && "bg-primary/10 text-primary border-primary/20 dark:bg-primary/20 dark:border-primary/30",
-                    step.id === activeStepId && "shadow-sm"
-                  )}
-                  onClick={() => scrollToStep(step.id)}
-                >
-                  <div className="flex flex-col items-start gap-1 w-full">
-                    <div className="flex items-center gap-1.5 w-full">
-                      {step.status === 'completed' ? (
-                        <CheckCircle2 className="h-3 w-3 flex-shrink-0" />
-                      ) : step.status === 'current' ? (
-                        <Circle className="h-3 w-3 fill-primary text-primary/30 flex-shrink-0" />
-                      ) : (
-                        <Circle className="h-3 w-3 text-muted-foreground/50 flex-shrink-0" />
-                      )}
-                      <span className="text-xs font-medium">{index + 1}</span>
-                    </div>
-                    <span className="text-xs leading-tight break-words">{step.title}</span>
-                  </div>
-                </Button>
-              ))}
-            </div>
-          </div>
         </CardContent>
       </Card>
 
@@ -258,7 +195,6 @@ export function ServiceTimeline({ service }: ServiceTimelineProps) {
                 <TimelineStep
                   title={step.title}
                   date={format(step.date, "MMM dd, yyyy")}
-                  assignedTo={step.completedBy}
                   completed={step.completed}
                   tasks={step.tasks}
                 />
@@ -303,7 +239,6 @@ export function ServiceTimeline({ service }: ServiceTimelineProps) {
                   id={step.id}
                   title={step.title}
                   description={step.description}
-                  estimatedDays={step.estimatedDays}
                   stepNumber={completedSteps.length + 2 + index}
                 />
               </div>

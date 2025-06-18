@@ -73,6 +73,20 @@ export function TaskTable({ tasks }: TaskTableProps) {
     return diffDays;
   };
 
+  const formatServiceCategory = (category: string) => {
+    const categoryMap: Record<string, string> = {
+      "company-registration": "Company Registration",
+      "tax-compliance": "Tax Compliance",
+      "work-permits": "Work Permits",
+      "payroll-services": "Payroll Services",
+      "business-licensing": "Business Licensing",
+      "legal-documentation": "Legal Documentation",
+      "audit-services": "Audit Services",
+      "trademark-ip": "Trademark & IP"
+    };
+    return categoryMap[category] || category;
+  };
+
   const renderStatusBadge = (status: string) => {
     switch (status) {
       case TASK_STATUS.PENDING:
@@ -195,9 +209,8 @@ export function TaskTable({ tasks }: TaskTableProps) {
             <TableHeader>
               <TableRow>
                 <TableHead className="min-w-[200px] py-4">Task</TableHead>
-                <TableHead className="min-w-[120px] py-4">Account</TableHead>
                 <TableHead className="min-w-[120px] py-4">Project</TableHead>
-                <TableHead className="min-w-[80px] py-4">Type</TableHead>
+                <TableHead className="min-w-[140px] py-4">Service Category</TableHead>
                 <TableHead className="min-w-[100px] py-4">Due Date</TableHead>
                 <TableHead className="min-w-[80px] py-4">Assigned To</TableHead>
                 <TableHead className="min-w-[100px] py-4">Status</TableHead>
@@ -237,9 +250,6 @@ export function TaskTable({ tasks }: TaskTableProps) {
                         />
                       </TableCell>
                       <TableCell className="py-4">
-                        <span className="text-sm text-muted-foreground">{task.account}</span>
-                      </TableCell>
-                      <TableCell className="py-4">
                         <Link 
                           href={`/dashboard/projects/${getProjectId(task.project)}`}
                           className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
@@ -249,7 +259,7 @@ export function TaskTable({ tasks }: TaskTableProps) {
                         </Link>
                       </TableCell>
                       <TableCell className="py-4">
-                        <span className="text-sm capitalize text-muted-foreground">{task.type}</span>
+                        <span className="text-sm capitalize text-muted-foreground">{formatServiceCategory(task.serviceCategory)}</span>
                       </TableCell>
                       <TableCell className="py-4">
                         <div className="flex items-center gap-2">

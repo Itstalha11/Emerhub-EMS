@@ -21,7 +21,7 @@ const mockDocuments = [
     id: 'd1',
     name: 'Certificate of Incorporation',
     uploadDate: '2024-03-14',
-    type: 'Legal Document',
+    type: 'Entity Document',
     category: 'Government',
     size: '2.4 MB',
     entityName: 'PT Emerhub Indonesia',
@@ -33,7 +33,7 @@ const mockDocuments = [
     id: 'd2',
     name: 'Business License (SIUP)',
     uploadDate: '2024-03-01',
-    type: 'License',
+    type: 'Service Document',
     category: 'Government',
     size: '1.8 MB',
     entityName: 'PT Emerhub Indonesia',
@@ -45,7 +45,7 @@ const mockDocuments = [
     id: 'd3',
     name: 'Tax Registration Certificate',
     uploadDate: '2024-02-20',
-    type: 'Tax Document',
+    type: 'Service Document',
     category: 'Government',
     size: '950 KB',
     entityName: 'Tech Solutions Ltd',
@@ -57,7 +57,7 @@ const mockDocuments = [
     id: 'd4',
     name: 'Trade License',
     uploadDate: '2024-01-10',
-    type: 'License',
+    type: 'Service Document',
     category: 'Government',
     size: '1.2 MB',
     entityName: 'Emerhub Vietnam LLC',
@@ -70,7 +70,7 @@ const mockDocuments = [
     id: 'd5',
     name: 'Board Resolution - Q1 2024',
     uploadDate: '2024-03-10',
-    type: 'Internal Document',
+    type: 'Entity Document',
     category: 'Internal',
     size: '1.2 MB',
     entityName: 'PT Emerhub Indonesia',
@@ -81,7 +81,7 @@ const mockDocuments = [
     id: 'd6',
     name: 'Internal Policy Manual',
     uploadDate: '2024-02-15',
-    type: 'Policy Document',
+    type: 'Entity Document',
     category: 'Internal',
     size: '5.7 MB',
     entityName: 'Tech Solutions Ltd',
@@ -92,7 +92,7 @@ const mockDocuments = [
     id: 'd7',
     name: 'Employment Contracts',
     uploadDate: '2024-01-20',
-    type: 'HR Document',
+    type: 'Entity Document',
     category: 'Internal',
     size: '3.4 MB',
     entityName: 'PT Emerhub Indonesia',
@@ -103,7 +103,7 @@ const mockDocuments = [
     id: 'd8',
     name: 'Company Bylaws',
     uploadDate: '2024-01-05',
-    type: 'Legal Document',
+    type: 'Entity Document',
     category: 'Internal',
     size: '2.8 MB',
     entityName: 'Emerhub Vietnam LLC',
@@ -115,7 +115,7 @@ const mockDocuments = [
     id: 'd9',
     name: 'Annual Financial Statement 2023',
     uploadDate: '2024-03-01',
-    type: 'Financial Report',
+    type: 'Service Document',
     category: 'Financial',
     size: '4.5 MB',
     entityName: 'PT Emerhub Indonesia',
@@ -126,7 +126,7 @@ const mockDocuments = [
     id: 'd10',
     name: 'Audit Report 2023',
     uploadDate: '2024-02-28',
-    type: 'Audit Document',
+    type: 'Service Document',
     category: 'Financial',
     size: '8.9 MB',
     entityName: 'Tech Solutions Ltd',
@@ -137,7 +137,7 @@ const mockDocuments = [
     id: 'd11',
     name: 'Tax Return 2023',
     uploadDate: '2024-03-15',
-    type: 'Tax Document',
+    type: 'Service Document',
     category: 'Financial',
     size: '3.2 MB',
     entityName: 'PT Emerhub Indonesia',
@@ -149,7 +149,7 @@ const mockDocuments = [
     id: 'd12',
     name: 'Insurance Policy',
     uploadDate: '2024-01-20',
-    type: 'Insurance',
+    type: 'Application Document',
     category: 'Other',
     size: '2.1 MB',
     entityName: 'Tech Solutions Ltd',
@@ -161,7 +161,7 @@ const mockDocuments = [
     id: 'd13',
     name: 'Vendor Agreement - ABC Corp',
     uploadDate: '2024-03-05',
-    type: 'Contract',
+    type: 'Application Document',
     category: 'Other',
     size: '1.5 MB',
     entityName: 'PT Emerhub Indonesia',
@@ -173,7 +173,7 @@ const mockDocuments = [
     id: 'd14',
     name: 'Office Lease Agreement',
     uploadDate: '2023-12-01',
-    type: 'Contract',
+    type: 'Application Document',
     category: 'Other',
     size: '2.3 MB',
     entityName: 'Emerhub Vietnam LLC',
@@ -188,7 +188,6 @@ export default function DocumentsPage() {
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [entityFilter, setEntityFilter] = useState('all');
   const [typeFilter, setTypeFilter] = useState('all');
-  const [statusFilter, setStatusFilter] = useState('all');
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 12;
 
@@ -208,10 +207,7 @@ export default function DocumentsPage() {
     // Type filter
     const matchesType = typeFilter === "all" || document.type === typeFilter;
 
-    // Status filter
-    const matchesStatus = statusFilter === "all" || document.status === statusFilter;
-
-    return matchesSearch && matchesCategory && matchesEntity && matchesType && matchesStatus;
+    return matchesSearch && matchesCategory && matchesEntity && matchesType;
   });
 
   // Get unique values for filters
@@ -228,7 +224,7 @@ export default function DocumentsPage() {
   // Reset to first page when filters change
   useEffect(() => {
     setCurrentPage(1);
-  }, [searchQuery, categoryFilter, entityFilter, typeFilter, statusFilter]);
+  }, [searchQuery, categoryFilter, entityFilter, typeFilter]);
 
   return (
     <div className="space-y-8">
@@ -246,8 +242,6 @@ export default function DocumentsPage() {
         setEntityFilter={setEntityFilter}
         typeFilter={typeFilter}
         setTypeFilter={setTypeFilter}
-        statusFilter={statusFilter}
-        setStatusFilter={setStatusFilter}
         entities={entities}
         documentTypes={documentTypes}
       />
