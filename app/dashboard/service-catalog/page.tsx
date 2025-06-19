@@ -59,7 +59,7 @@ const catalogServices = [
     market: "Vietnam",
     duration: "2-4 weeks",
     popularity: "high",
-    compatibility: "entity", // entity, account, or both
+    compatibility: "entity",
     features: [
       "Certificate of Incorporation",
       "Business License",
@@ -261,23 +261,6 @@ export default function ServiceCatalogPage() {
   }, [searchQuery, categoryFilter, marketFilter, typeFilter]);
 
 
-  const getCompatibilityBadge = (compatibility: string) => {
-    const compatibilityConfig = {
-      "entity": { color: "bg-blue-100 text-blue-800 border-blue-300", label: "Entity Only", icon: Building2 },
-      "account": { color: "bg-green-100 text-green-800 border-green-300", label: "Account Only", icon: Users },
-      "both": { color: "bg-indigo-100 text-indigo-800 border-indigo-300", label: "Entity & Account", icon: Globe }
-    };
-
-    const config = compatibilityConfig[compatibility as keyof typeof compatibilityConfig] || compatibilityConfig["both"];
-    const Icon = config.icon;
-
-    return (
-      <Badge variant="outline" className={`${config.color} border font-medium px-3 py-1`}>
-        <Icon className="h-3 w-3 mr-1.5" />
-        {config.label}
-      </Badge>
-    );
-  };
 
   const COUNTRY_FLAGS: Record<string, string> = {
     "Vietnam": "🇻🇳",
@@ -418,9 +401,13 @@ export default function ServiceCatalogPage() {
                       </span>
                     </div>
 
-                    {/* Compatibility */}
+                    {/* Service Type */}
                     <div className="flex items-center gap-2">
-                      {getCompatibilityBadge(service.compatibility)}</div>
+                      <Badge variant="outline" className={service.type === 'recurring' ? "bg-purple-100 text-purple-800 border-purple-300" : "bg-amber-100 text-amber-800 border-amber-300"}>
+                        <Clock className="h-3 w-3 mr-1.5" />
+                        {service.type === 'recurring' ? 'Recurring' : 'One-Time'}
+                      </Badge>
+                    </div>
 
                     {/* Actions */}
                     <div className="flex items-center gap-2">
@@ -553,15 +540,16 @@ export default function ServiceCatalogPage() {
                   </div>
                 </div>
 
-                {/* Compatibility Information */}
+                {/* Service Type */}
                 <div>
-                  <h3 className="font-medium mb-2">Service Compatibility</h3>
+                  <h3 className="font-medium mb-2">Service Type</h3>
                   <div className="flex items-center gap-2">
-                    {getCompatibilityBadge(selectedService.compatibility)}
+                    <Badge variant="outline" className={selectedService.type === 'recurring' ? "bg-purple-100 text-purple-800 border-purple-300" : "bg-amber-100 text-amber-800 border-amber-300"}>
+                      <Clock className="h-3 w-3 mr-1.5" />
+                      {selectedService.type === 'recurring' ? 'Recurring' : 'One-Time'}
+                    </Badge>
                     <span className="text-sm text-muted-foreground">
-                      {selectedService.compatibility === 'entity' && 'This service is available for entities only'}
-                      {selectedService.compatibility === 'account' && 'This service is available for accounts only'}
-                      {selectedService.compatibility === 'both' && 'This service is available for both entities and accounts'}
+                      {selectedService.type === 'recurring' ? 'This service requires ongoing periodic payments' : 'This service requires a single one-time payment'}
                     </span>
                   </div>
                 </div>

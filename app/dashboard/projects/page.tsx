@@ -187,7 +187,14 @@ export default function ServicesPage() {
             const daysUntilDue = getDaysUntilDue(service.endDate);
             
             return (
-              <Card key={service.id} className="hover:shadow-md transition-all duration-200">
+              <Card 
+                key={service.id} 
+                className={`hover:shadow-md transition-all duration-200 ${
+                  service.currentPendingTask && service.currentPendingTask.assignedTo === "Client" 
+                    ? "border-amber-300 dark:border-amber-700" 
+                    : ""
+                }`}
+              >
                 <CardContent className="p-4">
                   <div className="flex items-center justify-between gap-4">
                     {/* Left Section - Main Info */}
@@ -228,22 +235,11 @@ export default function ServicesPage() {
                         </div>
                       </div>
                       
-                      {/* Pending Task Indicator */}
+                      {/* Pending Task Notification */}
                       {service.currentPendingTask && service.currentPendingTask.assignedTo === "Client" && (
-                        <div className="mt-3 flex items-center gap-2">
-                          <div className="flex items-center gap-2 text-amber-700 dark:text-amber-400">
-                            <div className="h-2 w-2 rounded-full bg-amber-500 animate-pulse"></div>
-                            <span className="text-xs font-medium uppercase tracking-wide">Pending Task:</span>
-                          </div>
-                          <Button 
-                            variant="ghost" 
-                            size="sm"
-                            className="h-auto py-1 px-2 text-xs text-amber-700 hover:text-amber-800 hover:bg-amber-50 dark:text-amber-400 dark:hover:text-amber-300 dark:hover:bg-amber-950"
-                            onClick={() => router.push(`/dashboard/projects/${service.id}?tab=timeline`)}
-                          >
-                            {service.currentPendingTask.title}
-                            <ChevronRight className="h-3 w-3 ml-1" />
-                          </Button>
+                        <div className="mt-2 flex items-center gap-1.5 text-xs text-amber-600 dark:text-amber-500">
+                          <AlertCircle className="h-3 w-3" />
+                          <span>You have pending tasks</span>
                         </div>
                       )}
                     </div>
