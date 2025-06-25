@@ -90,7 +90,6 @@ export default function TasksPage() {
   const getStatusBadge = (status: string) => {
     const statusConfig = {
       pending: { color: "bg-gray-100 text-gray-800 border-gray-300", icon: ClipboardList },
-      "in-progress": { color: "bg-blue-100 text-blue-800 border-blue-300", icon: ClipboardList },
       "reviewing-data": { color: "bg-amber-100 text-amber-800 border-amber-300", icon: ClipboardList },
       completed: { color: "bg-green-100 text-green-800 border-green-300", icon: CheckCircle2 },
       overdue: { color: "bg-red-100 text-red-800 border-red-300", icon: AlertTriangle }

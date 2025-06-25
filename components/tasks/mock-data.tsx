@@ -2,7 +2,7 @@ export interface Task {
   id: string;
   name: string;
   description: string;
-  status: "pending" | "in-progress" | "completed" | "overdue" | "reviewing-data";
+  status: "pending" | "completed" | "overdue" | "reviewing-data";
   priority: "low" | "medium" | "high" | "critical";
   serviceCategory: "company-registration" | "tax-compliance" | "work-permits" | "payroll-services" | "business-licensing" | "legal-documentation" | "audit-services" | "trademark-ip";
   project: string;
@@ -37,7 +37,7 @@ export const MOCK_TASKS: Task[] = [
     id: "TSK-002", 
     name: "Work Permit Renewal - Tech Solutions Ltd",
     description: "Process work permit renewal application for 5 foreign employees at Tech Solutions Ltd",
-    status: "in-progress",
+    status: "pending",
     priority: "high",
     serviceCategory: "work-permits",
     project: "Employee Permit Management",
@@ -83,7 +83,7 @@ export const MOCK_TASKS: Task[] = [
     id: "TSK-005",
     name: "Document Authentication - Global Ventures Ltd",
     description: "Authenticate corporate documents for legal proceedings at Global Ventures Ltd",
-    status: "in-progress", 
+    status: "pending", 
     priority: "medium",
     serviceCategory: "legal-documentation",
     project: "Legal Documentation Project",
@@ -147,7 +147,7 @@ export const MOCK_TASKS: Task[] = [
     id: "TSK-009",
     name: "Environmental Permit Application - GreenTech Ltd",
     description: "Submit environmental impact assessment and permit application for new facility",
-    status: "in-progress",
+    status: "pending",
     priority: "medium",
     serviceCategory: "work-permits",
     project: "Facility Expansion Project",

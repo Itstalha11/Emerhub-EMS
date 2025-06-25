@@ -173,7 +173,6 @@ export default function DashboardPage() {
                   <div>
                     <p className="text-sm font-medium text-muted-foreground">{stat.title}</p>
                     <p className="text-2xl font-bold">{stat.value}</p>
-                    <p className="text-xs text-muted-foreground mt-1">{stat.change}</p>
                   </div>
                   <div className={`p-3 rounded-lg ${stat.bgColor}`}>
                     <Icon className={`h-6 w-6 ${stat.color}`} />
@@ -184,6 +183,61 @@ export default function DashboardPage() {
           )
         })}
       </div>
+
+      {/* Priority Tasks - Moved up and made prominent */}
+      <Card>
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Target className="h-5 w-5 text-primary" />
+              <div>
+                <CardTitle>Priority Tasks</CardTitle>
+                <CardDescription>
+                  Tasks requiring immediate attention
+                </CardDescription>
+              </div>
+            </div>
+            <Badge variant="secondary">
+              {priorityTasks.filter(task => task.priority === "High").length} High Priority
+            </Badge>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {priorityTasks.map((task) => (
+              <div key={task.id} className="group rounded-lg border p-4 transition-all hover:shadow-md cursor-pointer">
+                <div className="flex items-start gap-3">
+                  <div className="mt-1">{getStatusIcon(task.status)}</div>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-medium text-sm mb-1 group-hover:text-primary transition-colors">
+                      {task.title}
+                    </p>
+                    <p className="text-xs text-muted-foreground mb-2">{task.entity}</p>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-1 text-xs">
+                        <Calendar className="h-3 w-3" />
+                        <span className={new Date(task.dueDate) < new Date() ? "text-red-600 font-medium" : 
+                          new Date(task.dueDate) <= new Date(Date.now() + 3 * 24 * 60 * 60 * 1000) ? "text-orange-600" : "text-muted-foreground"}>
+                          Due {new Date(task.dueDate).toLocaleDateString()}
+                        </span>
+                      </div>
+                      <Badge variant={task.priority === "High" ? "destructive" : "outline"} className="text-xs">
+                        {task.priority}
+                      </Badge>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <Link href="/dashboard/tasks">
+            <Button variant="outline" size="sm" className="w-full mt-4">
+              <ArrowRight className="h-3 w-3 mr-2" />
+              View All Tasks
+            </Button>
+          </Link>
+        </CardContent>
+      </Card>
 
       {/* Entities List */}
       <Card>
@@ -230,68 +284,21 @@ export default function DashboardPage() {
         </CardContent>
       </Card>
 
-      {/* Main Content Grid */}
-      <div className="grid gap-6 lg:grid-cols-3">
-        
-        {/* Recent Activity - Takes 2 columns */}
-        <Card className="lg:col-span-2">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Clock className="h-5 w-5 text-primary" />
-              Recent Activity
-            </CardTitle>
-            <CardDescription>
-              Latest updates across all modules
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <RecentUpdates />
-          </CardContent>
-        </Card>
-
-        {/* Priority Tasks - Takes 1 column */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Target className="h-5 w-5 text-primary" />
-              Priority Tasks
-            </CardTitle>
-            <CardDescription>
-              Tasks requiring immediate attention
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              {priorityTasks.map((task) => (
-                <div key={task.id} className="group hover:bg-muted/50 rounded-lg p-3 transition-colors cursor-pointer">
-                  <div className="flex items-start gap-3">
-                    {getStatusIcon(task.status)}
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-start justify-between gap-2 mb-1">
-                        <p className="font-medium text-sm group-hover:text-primary transition-colors">
-                          {task.title}
-                        </p>
-                        <Badge variant="outline" className={`text-xs ${getPriorityColor(task.priority)}`}>
-                          {task.priority}
-                        </Badge>
-                      </div>
-                      <p className="text-xs text-muted-foreground">{task.entity}</p>
-                      <div className="flex items-center gap-1 mt-1 text-xs text-muted-foreground">
-                        <Calendar className="h-3 w-3" />
-                        <span>Due {new Date(task.dueDate).toLocaleDateString()}</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-              <Button variant="outline" size="sm" className="w-full mt-4">
-                <ArrowRight className="h-3 w-3 mr-2" />
-                View All Tasks
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
+      {/* Recent Activity */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Clock className="h-5 w-5 text-primary" />
+            Recent Activity
+          </CardTitle>
+          <CardDescription>
+            Latest updates across all modules
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <RecentUpdates />
+        </CardContent>
+      </Card>
 
       {/* Recent Documents */}
       <Card>

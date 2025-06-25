@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { PageHeader } from "@/components/ui/page-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -14,14 +15,6 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
 import { 
   Building2,
   FileText,
@@ -217,12 +210,12 @@ const catalogServices = [
 ];
 
 export default function ServiceCatalogPage() {
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [marketFilter, setMarketFilter] = useState("all");
   const [typeFilter, setTypeFilter] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
-  const [selectedService, setSelectedService] = useState<any>(null);
   const itemsPerPage = 9;
 
   // Filter services based on search and filters
@@ -277,8 +270,8 @@ export default function ServiceCatalogPage() {
     // You could also open a modal, redirect to a contact page, or trigger an email
   };
 
-  const openServiceModal = (service: any) => {
-    setSelectedService(service);
+  const navigateToServiceDetail = (serviceId: string) => {
+    router.push(`/dashboard/service-catalog/${serviceId}`);
   };
 
   return (
@@ -384,7 +377,7 @@ export default function ServiceCatalogPage() {
                         {service.description}
                       </p>
                       <button
-                        onClick={() => openServiceModal(service)}
+                        onClick={() => navigateToServiceDetail(service.id)}
                         className="text-primary hover:text-primary/80 text-xs font-medium"
                       >
                         View Details
@@ -501,93 +494,6 @@ export default function ServiceCatalogPage() {
           </Pagination>
         </div>
       )}
-
-      {/* Service Details Modal */}
-      <Dialog open={!!selectedService} onOpenChange={() => setSelectedService(null)}>
-        <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
-          {selectedService && (
-            <>
-              <DialogHeader>
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex-1">
-                    <DialogTitle className="text-xl font-semibold mb-2">
-                      {selectedService.name}
-                    </DialogTitle>
-                    <div className="flex items-center gap-2 mb-4">
-                      <span className="text-sm text-muted-foreground">{selectedService.category}</span>
-                      <span className="text-sm text-muted-foreground">•</span>
-                      <span className="text-sm text-muted-foreground">{selectedService.duration}</span>
-                    </div>
-                  </div>
-                </div>
-              </DialogHeader>
-              
-              <div className="space-y-6">
-                {/* Full Description */}
-                <div>
-                  <h3 className="font-medium mb-2">Service Description</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {selectedService.description}
-                  </p>
-                </div>
-
-                {/* Market Information */}
-                <div>
-                  <h3 className="font-medium mb-2">Available Market</h3>
-                  <div className="flex items-center gap-2">
-                    <span className="text-base">{COUNTRY_FLAGS[selectedService.market]}</span>
-                    <span className="text-sm">{selectedService.market}</span>
-                  </div>
-                </div>
-
-                {/* Service Type */}
-                <div>
-                  <h3 className="font-medium mb-2">Service Type</h3>
-                  <div className="flex items-center gap-2">
-                    <Badge variant="outline" className={selectedService.type === 'recurring' ? "bg-purple-100 text-purple-800 border-purple-300" : "bg-amber-100 text-amber-800 border-amber-300"}>
-                      <Clock className="h-3 w-3 mr-1.5" />
-                      {selectedService.type === 'recurring' ? 'Recurring' : 'One-Time'}
-                    </Badge>
-                    <span className="text-sm text-muted-foreground">
-                      {selectedService.type === 'recurring' ? 'This service requires ongoing periodic payments' : 'This service requires a single one-time payment'}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Key Features */}
-                <div>
-                  <h3 className="font-medium mb-3">Key Features</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                    {selectedService.features.map((feature: string, index: number) => (
-                      <div key={index} className="flex items-center gap-2 text-sm">
-                        <CheckCircle2 className="h-4 w-4 text-green-600 flex-shrink-0" />
-                        <span>{feature}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Actions */}
-                <div className="flex gap-3 pt-4 border-t">
-                  <Button 
-                    onClick={() => handleContactSales(selectedService)}
-                    className="flex-1"
-                  >
-                    <MessageCircle className="h-4 w-4 mr-2" />
-                    Contact Sales
-                  </Button>
-                  <Button 
-                    variant="outline"
-                    onClick={() => setSelectedService(null)}
-                  >
-                    Close
-                  </Button>
-                </div>
-              </div>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }

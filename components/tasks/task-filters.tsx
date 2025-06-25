@@ -6,7 +6,6 @@ import { Search, Filter, Building2, AlertTriangle, FolderOpen } from "lucide-rea
 
 const TASK_STATUS = {
   PENDING: "pending",
-  IN_PROGRESS: "in-progress", 
   COMPLETED: "completed",
   OVERDUE: "overdue",
   REVIEWING_DATA: "reviewing-data",
@@ -83,7 +82,6 @@ export function TaskFilters({
             <SelectContent>
               <SelectItem value="all">All Statuses</SelectItem>
               <SelectItem value={TASK_STATUS.PENDING}>Pending</SelectItem>
-              <SelectItem value={TASK_STATUS.IN_PROGRESS}>In Progress</SelectItem>
               <SelectItem value={TASK_STATUS.REVIEWING_DATA}>Reviewing Data</SelectItem>
               <SelectItem value={TASK_STATUS.COMPLETED}>Completed</SelectItem>
               <SelectItem value={TASK_STATUS.OVERDUE}>
