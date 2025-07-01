@@ -97,7 +97,7 @@ const priorityTasks = [
     entity: "Tech Solutions Ltd",
     dueDate: "2024-03-18",
     priority: "Medium", 
-    status: "in-progress"
+    status: "completed"
   },
   {
     id: 3,
@@ -105,6 +105,14 @@ const priorityTasks = [
     entity: "Digital Corp PTE",
     dueDate: "2024-03-20",
     priority: "High",
+    status: "pending"
+  },
+  {
+    id: 4,
+    title: "Update Business License",
+    entity: "StartupCo Pte Ltd",
+    dueDate: "2024-03-22",
+    priority: "Medium",
     status: "pending"
   }
 ]
@@ -184,56 +192,117 @@ export default function DashboardPage() {
         })}
       </div>
 
-      {/* Priority Tasks - Moved up and made prominent */}
-      <Card>
-        <CardHeader>
+      {/* Priority Tasks - Modern Minimalist Design */}
+      <Card className="border-0 shadow-sm bg-gradient-to-br from-white to-gray-50/50">
+        <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Target className="h-5 w-5 text-primary" />
-              <div>
-                <CardTitle>Priority Tasks</CardTitle>
-                <CardDescription>
-                  Tasks requiring immediate attention
-                </CardDescription>
-              </div>
+              <Target className="h-4 w-4 text-gray-500" />
+              <CardTitle className="text-base font-medium text-gray-900">Priority Tasks</CardTitle>
             </div>
-            <Badge variant="secondary">
-              {priorityTasks.filter(task => task.priority === "High").length} High Priority
-            </Badge>
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-medium text-gray-500">
+                {priorityTasks.filter(task => task.status !== "completed").length} active
+              </span>
+              <span className="h-1 w-1 rounded-full bg-gray-300" />
+              <span className="text-xs font-medium text-gray-500">
+                {priorityTasks.length} total
+              </span>
+            </div>
           </div>
         </CardHeader>
-        <CardContent>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <CardContent className="px-4 pb-4 pt-3">
+          <div className="space-y-2">
             {priorityTasks.map((task) => (
-              <div key={task.id} className="group rounded-lg border p-4 transition-all hover:shadow-md cursor-pointer">
-                <div className="flex items-start gap-3">
-                  <div className="mt-1">{getStatusIcon(task.status)}</div>
+              <div 
+                key={task.id} 
+                className={`group relative rounded-xl p-4 transition-all duration-200 ${
+                  task.status === "completed" 
+                    ? "bg-gray-50/50 opacity-60" 
+                    : "bg-white hover:shadow-md hover:-translate-y-0.5 border border-gray-100"
+                }`}
+              >
+                {/* Priority Indicator Bar */}
+                {task.status !== "completed" && (
+                  <div className={`absolute left-0 top-0 bottom-0 w-1 rounded-l-xl transition-all ${
+                    task.priority === "High" 
+                      ? "bg-red-500" 
+                      : task.priority === "Medium"
+                        ? "bg-amber-500"
+                        : "bg-gray-300"
+                  }`} />
+                )}
+                
+                <div className="flex items-start justify-between gap-4">
                   <div className="flex-1 min-w-0">
-                    <p className="font-medium text-sm mb-1 group-hover:text-primary transition-colors">
-                      {task.title}
-                    </p>
-                    <p className="text-xs text-muted-foreground mb-2">{task.entity}</p>
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-1 text-xs">
-                        <Calendar className="h-3 w-3" />
-                        <span className={new Date(task.dueDate) < new Date() ? "text-red-600 font-medium" : 
-                          new Date(task.dueDate) <= new Date(Date.now() + 3 * 24 * 60 * 60 * 1000) ? "text-orange-600" : "text-muted-foreground"}>
-                          Due {new Date(task.dueDate).toLocaleDateString()}
-                        </span>
+                    <div className="flex items-start gap-3">
+                      <div className={`mt-0.5 rounded-lg p-1.5 ${
+                        task.status === "completed"
+                          ? "bg-green-50"
+                          : task.priority === "High"
+                            ? "bg-red-50"
+                            : task.priority === "Medium"
+                              ? "bg-amber-50"
+                              : "bg-gray-50"
+                      }`}>
+                        {task.status === "completed" ? (
+                          <CheckCircle2 className="h-3.5 w-3.5 text-green-600" />
+                        ) : task.priority === "High" ? (
+                          <AlertTriangle className="h-3.5 w-3.5 text-red-600" />
+                        ) : (
+                          <Clock className="h-3.5 w-3.5 text-amber-600" />
+                        )}
                       </div>
-                      <Badge variant={task.priority === "High" ? "destructive" : "outline"} className="text-xs">
-                        {task.priority}
-                      </Badge>
+                      
+                      <div className="flex-1 space-y-1">
+                        <h4 className={`text-sm font-medium leading-tight text-gray-900 ${
+                          task.status === "completed" ? "line-through text-gray-500" : ""
+                        }`}>
+                          {task.title}
+                        </h4>
+                        <p className="text-xs text-gray-500">
+                          {task.entity}
+                        </p>
+                      </div>
                     </div>
+                  </div>
+                  
+                  <div className="flex flex-col items-end gap-1.5">
+                    <div className={`flex items-center gap-1.5 text-xs font-medium ${
+                      task.status === "completed" 
+                        ? "text-gray-400" 
+                        : new Date(task.dueDate) < new Date() 
+                          ? "text-red-600" 
+                          : new Date(task.dueDate) <= new Date(Date.now() + 3 * 24 * 60 * 60 * 1000) 
+                            ? "text-amber-600" 
+                            : "text-gray-500"
+                    }`}>
+                      <Calendar className="h-3 w-3" />
+                      {new Date(task.dueDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                    </div>
+                    
+                    {task.status !== "completed" && task.priority === "High" && (
+                      <Badge 
+                        variant="destructive" 
+                        className="h-5 px-1.5 text-[10px] font-medium bg-red-100 text-red-700 border-0"
+                      >
+                        URGENT
+                      </Badge>
+                    )}
                   </div>
                 </div>
               </div>
             ))}
           </div>
-          <Link href="/dashboard/tasks">
-            <Button variant="outline" size="sm" className="w-full mt-4">
-              <ArrowRight className="h-3 w-3 mr-2" />
-              View All Tasks
+          
+          <Link href="/dashboard/tasks" className="block mt-4">
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              className="w-full h-9 text-xs font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-all duration-200"
+            >
+              View all tasks
+              <ArrowRight className="h-3 w-3 ml-1.5 transition-transform group-hover:translate-x-0.5" />
             </Button>
           </Link>
         </CardContent>

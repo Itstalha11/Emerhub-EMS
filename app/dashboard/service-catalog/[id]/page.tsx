@@ -456,84 +456,98 @@ export default function ServiceCatalogDetailPage() {
         </div>
       </div>
 
-      {/* Main Content Grid */}
-      <div className="grid gap-6 lg:grid-cols-3">
-        {/* Left Column - Main Information */}
-        <div className="lg:col-span-2 space-y-6">
-          {/* Description */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Service Overview</CardTitle>
-            </CardHeader>
-            <CardContent>
+      {/* Service Overview - Full Width */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Service Overview</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <p className="text-muted-foreground leading-relaxed text-lg">
+            {service.fullDescription}
+          </p>
+          
+          <div className="space-y-4">
+            <h3 className="text-lg font-semibold text-foreground">Why Choose Our Service</h3>
+            <p className="text-muted-foreground leading-relaxed">
+              Our experienced team brings deep expertise in {service.market.toLowerCase()} business regulations and market dynamics. 
+              We understand the unique challenges businesses face when navigating complex regulatory environments and provide 
+              tailored solutions that ensure compliance while optimizing operational efficiency.
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            <h3 className="text-lg font-semibold text-foreground">What's Included</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <ul className="space-y-2">
+                <li className="flex items-start gap-2">
+                  <span className="text-primary font-bold">•</span>
+                  <span className="text-muted-foreground">Comprehensive initial consultation and requirement analysis</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-primary font-bold">•</span>
+                  <span className="text-muted-foreground">Professional document preparation and review</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-primary font-bold">•</span>
+                  <span className="text-muted-foreground">Direct submission to relevant government authorities</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-primary font-bold">•</span>
+                  <span className="text-muted-foreground">Real-time progress tracking and status updates</span>
+                </li>
+              </ul>
+              <ul className="space-y-2">
+                <li className="flex items-start gap-2">
+                  <span className="text-primary font-bold">•</span>
+                  <span className="text-muted-foreground">Dedicated project manager assigned to your case</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-primary font-bold">•</span>
+                  <span className="text-muted-foreground">Follow-up support and issue resolution</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-primary font-bold">•</span>
+                  <span className="text-muted-foreground">Compliance guidance and regulatory updates</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-primary font-bold">•</span>
+                  <span className="text-muted-foreground">Post-completion documentation and certificates</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <h3 className="text-lg font-semibold text-foreground">Our Commitment</h3>
+            <div className="bg-muted/30 p-4 rounded-lg">
               <p className="text-muted-foreground leading-relaxed">
-                {service.fullDescription}
+                <strong>Quality Assurance:</strong> We maintain strong relationships with local authorities and regulatory bodies, 
+                ensuring smooth processing and timely resolution of any issues that may arise. Our team stays up-to-date with 
+                the latest regulatory changes and requirements, providing you with current and accurate guidance at every step.
               </p>
-            </CardContent>
-          </Card>
+            </div>
+            <div className="bg-muted/30 p-4 rounded-lg">
+              <p className="text-muted-foreground leading-relaxed">
+                <strong>Transparency:</strong> You'll receive regular updates on your application status, clear communication 
+                about any additional requirements, and detailed explanations of each step in the process. We believe in keeping 
+                our clients informed and involved throughout the entire service delivery.
+              </p>
+            </div>
+          </div>
 
-          {/* Process Steps */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Service Process</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {service.process.map((step: any, index: number) => (
-                  <div key={step.step} className="flex gap-4">
-                    <div className="flex-shrink-0">
-                      <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-sm font-semibold text-primary">
-                        {step.step}
-                      </div>
-                    </div>
-                    <div className="flex-1">
-                      <h4 className="font-medium mb-1">{step.title}</h4>
-                      <p className="text-sm text-muted-foreground">{step.description}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Right Column - Sidebar */}
-        <div className="space-y-6">
-          {/* Key Features */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Key Features</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-2">
-                {service.features.map((feature: string, index: number) => (
-                  <li key={index} className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                    <span className="text-sm">{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-
-          {/* Requirements */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Requirements</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-2">
-                {service.requirements.map((req: string, index: number) => (
-                  <li key={index} className="flex items-start gap-2">
-                    <CheckCircle2 className="h-5 w-5 text-green-600 flex-shrink-0 mt-0.5" />
-                    <span className="text-sm">{req}</span>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
+          <div className="space-y-4">
+            <h3 className="text-lg font-semibold text-foreground">Service Delivery Timeline</h3>
+            <p className="text-muted-foreground leading-relaxed">
+              <strong>Estimated Duration:</strong> {service.duration}
+            </p>
+            <p className="text-muted-foreground leading-relaxed">
+              The timeline may vary depending on government processing times, document completeness, and any additional 
+              requirements that may arise during the application process. We will provide you with realistic timelines 
+              and keep you updated on any potential delays or expedited processing opportunities.
+            </p>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }
