@@ -13,9 +13,8 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
 
-    /* Updated primary color to #2ba6ff */
-    --primary: 210 100% 58.8%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 210 100% 59%;
+    --primary-foreground: 0 0% 100%;
 
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222.2 47.4% 11.2%;
@@ -31,7 +30,7 @@
 
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 210 100% 58.8%;
+    --ring: 210 100% 59%;
 
     --radius: 0.5rem;
 
@@ -39,12 +38,29 @@
     --sidebar-hover: 210 40% 96.1%;
     --sidebar-background: 0 0% 100%;
     --sidebar-foreground: 222.2 84% 4.9%;
-    --sidebar-primary: 210 100% 58.8%;
-    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-primary: 210 100% 59%;
+    --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 210 40% 96.1%;
     --sidebar-accent-foreground: 222.2 47.4% 11.2%;
     --sidebar-border: 214.3 31.8% 91.4%;
-    --sidebar-ring: 210 100% 58.8%;
+    --sidebar-ring: 210 100% 59%;
+
+    --v3-page: 210 20% 98%;
+    --v3-card: 0 0% 100%;
+    --v3-card-hover: 210 20% 99%;
+    --v3-card-border: 214 32% 91%;
+    --v3-card-border-hover: 214 25% 84%;
+    --v3-surface: 210 40% 96%;
+    --v3-text-primary: 222 84% 5%;
+    --v3-text-secondary: 215 16% 47%;
+    --v3-text-tertiary: 215 14% 64%;
+    --v3-shadow: 0 0% 0%;
+
+    --chart-1: 210 100% 59%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 60% 55%;
+    --chart-5: 340 65% 55%;
   }
 
   .dark {
@@ -57,9 +73,8 @@
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 210 40% 98%;
 
-    /* Updated primary color to #2ba6ff in dark mode (slightly brighter) */
     --primary: 210 100% 65%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary-foreground: 0 0% 100%;
 
     --secondary: 217.2 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
@@ -82,11 +97,28 @@
     --sidebar-background: 222.2 84% 4.9%;
     --sidebar-foreground: 210 40% 98%;
     --sidebar-primary: 210 100% 65%;
-    --sidebar-primary-foreground: 222.2 47.4% 11.2%;
+    --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 217.2 32.6% 17.5%;
     --sidebar-accent-foreground: 210 40% 98%;
     --sidebar-border: 217.2 32.6% 17.5%;
     --sidebar-ring: 210 100% 65%;
+
+    --v3-page: 222 47% 6%;
+    --v3-card: 217 33% 10%;
+    --v3-card-hover: 217 33% 12%;
+    --v3-card-border: 217 33% 16%;
+    --v3-card-border-hover: 217 30% 22%;
+    --v3-surface: 217 33% 13%;
+    --v3-text-primary: 210 40% 98%;
+    --v3-text-secondary: 215 20% 65%;
+    --v3-text-tertiary: 215 15% 50%;
+    --v3-shadow: 0 0% 0%;
+
+    --chart-1: 210 100% 65%;
+    --chart-2: 160 60% 50%;
+    --chart-3: 30 80% 60%;
+    --chart-4: 280 60% 60%;
+    --chart-5: 340 65% 60%;
   }
 }
 
@@ -96,5 +128,39 @@
   }
   body {
     @apply bg-background text-foreground;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
+}
+
+@layer utilities {
+  .v3-card {
+    background-color: hsl(var(--v3-card));
+    border: 1px solid hsl(var(--v3-card-border));
+    transition: all 0.2s ease;
+  }
+  .v3-card:hover {
+    border-color: hsl(var(--v3-card-border-hover));
+    box-shadow: 0 4px 12px hsl(var(--v3-shadow) / 0.08);
+  }
+  .v3-card-static {
+    background-color: hsl(var(--v3-card));
+    border: 1px solid hsl(var(--v3-card-border));
+  }
+
+  .v3-glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+  .dark .v3-glass {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .v3-accent-blue { --accent: #2D96FF; }
+  .v3-accent-emerald { --accent: #10B981; }
+  .v3-accent-amber { --accent: #F59E0B; }
+  .v3-accent-rose { --accent: #F43F5E; }
+  .v3-accent-cyan { --accent: #06B6D4; }
 }
